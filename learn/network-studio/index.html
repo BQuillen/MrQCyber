@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'"><title>Network Studio | Year 2 | MrQCyber</title><style>:root{--ink:#183331;--muted:#526764;--edge:#d5dfdb;--paper:#f8faf7;--white:#fff;--forest:#12433d;--accent:#c3e47b;--copper:#9d6745;--pass:#186449;--fail:#a13d2a;--sans:"DM Sans","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace;font:16px/1.5 var(--sans);color:var(--ink);background:var(--paper)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.local-maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:15px;margin:16px 0}.local-map{padding:11px;border:1px solid #d4ded6;background:#f6f8f3;border-radius:7px;overflow-wrap:anywhere}.local-map h3{margin:0 0 10px;font-size:17px}.local-gateway{font-weight:650;font-size:14px;display:flex;align-items:center;gap:6px}.local-gateway .icon{width:16px}.local-branches{margin-left:7px;padding-left:12px;border-left:2px solid #849c8c}.local-zone{position:relative;border:1px solid #cad5cb;border-left:3px solid #67846d;background:white;margin:8px 0;padding:7px;font-size:14px}.local-zone::before{content:"";position:absolute;width:13px;border-top:2px solid #849c8c;left:-16px;top:15px}.local-zone small{display:block;color:#4e6758;font-size:12px}.local-endpoint{margin-top:5px;padding-left:6px;border-left:1px solid #c9d8c9}.local-map .hint{margin:8px 0 0}
+.bluehead button.btn{background:#23473f;color:#f3f8e9}.bluehead button.btn:hover{background:#31594d}
+.testgrid{margin:18px 0}.log{padding:14px 0;border-top:1px solid #d1ded6;break-inside:avoid}.log .panelhead{margin:0 0 6px}.log .result-title{margin-top:9px}.route{margin:6px 0;padding:9px 13px;background:#173c34;color:#f6f9ee;font:14px/1.6 var(--mono);border-left:4px solid #aeca75;overflow-wrap:anywhere}.main .transcript,.local-map,.log,.inlinebox,.sitepills,.briefsheet,.placement-row{overflow-wrap:anywhere}.sitepills button{max-width:100%;overflow-wrap:anywhere}.modalpad .field select,.testgrid select{max-width:100%}.sheet-note{margin-top:12px}.testgrid,.fields-stack{min-width:0}.flatcard input{min-width:0}.testgrid .field,.fields-stack .field{grid-template-columns:minmax(0,1fr)}.brandmark{flex:none}.placement-row .actions{justify-content:flex-end}.pagehead{position:relative}.pagehead:before{content:'';display:block;width:50px;height:5px;background:#799e53;margin-bottom:13px}
+@media print{.route{background:none;color:#164d3a;border-left:2px solid #39684d;font-size:10pt;padding:3px 6px}.briefsheet .tablewrap{overflow:visible}.local-zone,.log{break-inside:avoid}}
+*{box-sizing:border-box}body{margin:0}button,select,input,textarea{font:inherit;color:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.48}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #de9717;outline-offset:3px}button{border:0;background:none}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.13}h1{font-size:clamp(32px,3.2vw,48px);font-weight:680;letter-spacing:-.05em}h2{font-size:23px;letter-spacing:-.037em}h3{font-size:17px;letter-spacing:-.02em}p{color:var(--muted)}a{color:var(--forest)}.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}.brand{display:flex;align-items:center;gap:10px;font-weight:730;letter-spacing:-.055em;font-size:24px}.brandmark{background:#17443c;color:var(--accent);width:39px;height:39px;border-radius:11px;display:grid;place-items:center}.brandmark .icon{width:27px;height:27px}
+.shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}.rail{position:sticky;top:0;height:100vh;background:#edf2ed;border-right:1px solid var(--edge);display:flex;flex-direction:column;padding:27px 14px;gap:32px}.rail .brand{padding:0 6px}.railcap,.eyebrow,.meta,.range{font-family:var(--mono)}.railcap,.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.railcap{color:#576963;margin:12px 11px}.rail nav{display:grid;gap:5px}.navbtn{display:flex;text-align:left;width:100%;align-items:center;gap:11px;padding:12px;border-radius:7px;font-size:15px;color:#465b55;font-weight:570}.navbtn:hover{background:#e0e9e0}.navbtn.current{background:#d7e7d4;color:#143d34;font-weight:720}.navbtn.current .icon{color:#1b634b}.navbtn .stepdone{margin-left:auto;color:var(--pass);font-size:13px}.railfoot{margin-top:auto;display:grid;gap:6px;border-top:1px solid #cfdbd2;padding-top:15px}.railfoot button{font-size:14px}.work{min-width:0}.topbar{min-height:64px;border-bottom:1px solid var(--edge);background:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px clamp(18px,3.6vw,62px);gap:12px}.bread{font-size:14px;color:#506660}.bread b{font-weight:650;color:var(--ink)}.mobilebrand{display:none}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.save{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}.save .icon{width:15px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--edge);padding:9px 14px;border-radius:7px;font-size:14px;font-weight:650;background:white;line-height:1.35;text-decoration:none}.btn:hover{background:#f1f5ee;border-color:#a3b7aa}.btn.primary{background:var(--forest);color:white;border-color:var(--forest)}.btn.primary:hover{background:#1d564a}.btn .icon{width:17px;height:17px}.main{max-width:1460px;margin:auto;padding:28px clamp(18px,3.6vw,62px) 60px}.pagehead{margin-bottom:22px}.pagehead p{margin-top:9px;font-size:16px}.panel,.flatcard{background:#fff;border:1px solid var(--edge);border-radius:12px}.panel{padding:22px 24px;margin-top:18px}.panelhead,.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:18px}.panelhead{margin-bottom:16px}.sectionhead{margin:27px 0 14px}.sectionhead p,.panelhead p{font-size:14px;margin-top:5px}.small{font-size:14px}.hint{font-size:14px;color:var(--muted)}.muted{color:var(--muted)}.badge{font:600 12px var(--mono);color:#315846;background:#e4efdf;border-radius:4px;padding:5px 8px;white-space:nowrap}
+.blueprint{overflow:hidden;border:1px solid #214c45;border-radius:13px;background-color:#143732;color:#f1f8ed;background-image:linear-gradient(#a4e3d113 1px,transparent 1px),linear-gradient(90deg,#a4e3d113 1px,transparent 1px),linear-gradient(#a4e3d10a 1px,transparent 1px),linear-gradient(90deg,#a4e3d10a 1px,transparent 1px);background-size:72px 72px,72px 72px,18px 18px,18px 18px}.bluehead{padding:16px 22px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}.bluehead h2{font-size:20px;font-weight:600;display:flex;align-items:center;gap:9px}.bluehead h2 .icon{color:var(--accent);width:19px}.bluehead button{color:#dfeee6;border:1px solid #65837a;border-radius:5px;padding:4px 9px;font:13px var(--mono);display:flex;align-items:center;gap:6px}.bluehead button .icon{width:13px;height:13px}.graphwrap{overflow-x:auto;padding:0 10px}.graphwrap svg{width:100%;height:auto;max-height:270px;min-width:535px;display:block;margin:auto}.bluefoot{border-top:1px solid #52766b80;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 21px;color:#d0e0d7;background:#0c292640;font-size:13px}.legend{display:inline-flex;gap:16px;align-items:center;flex-wrap:wrap}.key{display:inline-flex;gap:6px;align-items:center}.key i{display:inline-block;width:19px;border-top:2px solid #b2d9cb}.key i.dash{border-top:2px dashed #d4ed90}.bluefoot .meta{font-size:12px}.diagram text{font-family:var(--sans)}.diagram .technical{font-family:var(--mono);font-size:12px;letter-spacing:1px}.diagram .node-name{font-size:20px;font-weight:650;fill:#f4faf5;letter-spacing:-.35px}.diagram .node-info{font-size:14px;fill:#bfd4c9}.diagram .nodebox{fill:#1b403a;stroke:#729788;stroke-width:1}.diagram g.hot .nodebox,.diagram .hotline{stroke:#d3f17d;stroke-width:3}.node{cursor:pointer}.node:focus-visible{outline:none}.node:focus-visible .nodebox{stroke:#ffcb73;stroke-width:3}
+.formgrid,.cols2,.cols3{display:grid;gap:15px}.formgrid,.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}.field{display:grid;align-content:start;gap:5px;min-width:0;font-size:14px;font-weight:650}.field input,.field select,.field textarea,select.rule,.inline-input{border:1px solid #c8d4cf;min-width:0;border-radius:6px;background:#fff;padding:9px 11px;font-size:15px;font-weight:430;width:100%;line-height:1.35}.field input:focus,.field textarea:focus{border-color:#527a65}.field input::placeholder,.field textarea::placeholder{color:#75867f}.field textarea{min-height:61px;resize:vertical}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='10'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%23425e53' stroke-width='1.7'/%3E%3C/svg%3E")!important;background-position:right 9px center!important;background-repeat:no-repeat!important;padding-right:34px!important}.flatcard{padding:18px 20px}.rollcards .flatcard{position:relative;overflow:hidden}.cardline{display:flex;align-items:center;gap:10px;margin-bottom:14px}.tileicon{border:1px solid #c9d7c7;width:39px;height:39px;border-radius:8px;background:#eef4e9;display:grid;place-items:center;color:#3e6851}.cardline .eyebrow{color:#6b796d;font-size:11px;letter-spacing:.1em}.cardline h3{margin-top:3px}.rollbottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px}.rollbottom .btn{flex:none}.rollnote{font-size:14px}.drawdetails{background:#f0f5ee;border-left:3px solid #a7c66c;padding:10px 14px;margin:12px 0;font-size:15px}.drawdetails p{margin-top:4px}.drawdetails strong{color:var(--ink)}.fields-stack{display:grid;gap:11px}.stagefoot{display:flex;justify-content:flex-end;margin-top:21px}.sitepills,.seg{display:flex;gap:5px;flex-wrap:wrap}.sitepills{margin-bottom:15px}.sitepills button,.seg button{padding:7px 12px;border-radius:6px;border:1px solid var(--edge);font-weight:620;font-size:14px;background:white}.sitepills button.selected,.seg button.selected{background:#e5efda;border-color:#7f9b72}.placement-row,.rule-row,.checkrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,.65fr);align-items:center;gap:15px;padding:12px 0;border-bottom:1px solid #e2e9e4}.placement-row:last-child,.rule-row:last-child,.checkrow:last-child{border:0}.rowtitle{font-weight:650}.rowdesc{font-size:14px;color:var(--muted);margin-top:2px}.range{font-size:13px;color:var(--teal)}.rule-row{grid-template-columns:minmax(0,1.35fr) 135px minmax(140px,.85fr)}.inlinebox{border-radius:8px;background:#eff4ec;padding:12px 15px;font-size:14px;color:#3d584b;margin:12px 0}.stack{display:grid;gap:12px}.trace-selector{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.trace-out{padding:15px;background:#eff5ef;border-radius:8px;margin-top:16px}.trace-out.fail{background:#fbefea}.hoplist{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0}.hop{padding:5px 9px;background:white;border:1px solid #c6d7cd;border-radius:4px;font-size:14px}.hop.current{outline:2px solid #477343}.hop.pending{opacity:.32}.hopsep{color:#647b70}.result-title{font-weight:700}.checkrow{grid-template-columns:20px minmax(0,1fr) auto}.good{color:var(--pass)}.bad{color:var(--fail)}.chip{font:600 12px var(--mono);padding:4px 7px;border-radius:4px;background:#eff2ec;color:#4f6357;display:inline-block}.chip.good{background:#dfefda;color:#2f6044}.chip.bad{background:#f6e6df;color:#903d27}.checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.checkgrid .checkrow{grid-template-columns:20px 1fr}.trace-line{margin:9px 0;font-size:15px}.empty{padding:24px;border:1px dashed #a8bbb0;border-radius:8px;text-align:center;color:var(--muted);margin:12px 0}.wide{grid-column:1/-1}.transcript{width:100%;border-collapse:collapse;text-align:left;font-size:14px}.transcript th,.transcript td{padding:9px 7px;border-bottom:1px solid var(--edge);vertical-align:top}.transcript th{font-weight:650;color:#3c5c4c;background:#edf3eb}.tablewrap{overflow:auto}.briefsheet h3{margin:22px 0 8px}.briefsheet .blueprint{margin:15px 0}.briefsheet ul{padding-left:20px}.briefsheet li{margin:5px 0}.briefsheet .bluehead{padding-bottom:0}.briefsheet .bluehead button{display:none}
+dialog{border:1px solid #c4d4c9;border-radius:14px;padding:0;width:min(560px,94vw);max-height:88vh;color:var(--ink);background:#fbfcf8;box-shadow:0 20px 90px #0b261f38}dialog::backdrop{background:#0b211f80}.modalpad{padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modalhead .btn{padding:6px}.fileactions{display:grid;gap:9px}.fileactions button{justify-content:flex-start;min-height:43px}.modalpad .hint{margin:8px 0 15px}.large-dialog{width:min(1100px,96vw)}.large-dialog .graphwrap svg{max-height:500px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;background:#163f34;border-radius:7px;padding:10px 16px;font-size:14px;z-index:30;box-shadow:0 4px 15px #18332522}.fullprint{display:none}.help{padding:16px 0;border-bottom:1px solid var(--edge)}.help summary{font-weight:650;cursor:pointer}.help p{margin-top:8px}.detailsbox{margin-top:12px}.detailsbox summary{font-size:14px;cursor:pointer;font-weight:630;color:#345f4f}.detailsbox ul{padding-left:21px;font-size:14px}.sep{margin:0 7px;color:#9baaa3}.miniflow{font-size:15px;line-height:1.65}.mobnav{display:none}.bluehead .eyebrow{font-size:11px;color:#d7edac}.sectionhead .meta{font-size:13px;color:var(--muted)}.rw{overflow-wrap:anywhere}
+@media(min-width:1500px){.rail{padding-left:23px;padding-right:23px}.shell{grid-template-columns:240px minmax(0,1fr)}}
+@media(max-width:1000px){.shell{grid-template-columns:184px minmax(0,1fr)}.rail{padding:22px 9px}.brand{font-size:21px}.main{padding-left:20px;padding-right:20px}.topbar{padding-left:20px;padding-right:20px}.rule-row{grid-template-columns:minmax(0,1fr) 105px}.rule-row .field{grid-column:1/-1}.formgrid{grid-template-columns:1fr 1fr}.railfoot .navbtn{font-size:13px}.save{font-size:12px}.panel{padding:19px}.bluefoot{padding:8px 12px}}
+@media(max-width:740px){.shell{display:block}.rail{position:static;height:auto;display:block;padding:9px 11px 8px;border-bottom:1px solid var(--edge);border-right:0}.rail .brand,.railcap,.railfoot{display:none}.rail nav{display:flex;overflow-x:auto;gap:3px}.navbtn{width:auto;white-space:nowrap;padding:9px;font-size:13px;gap:5px}.navbtn .icon{width:16px;height:16px}.navbtn .stepdone{display:none}.topbar{padding:10px 13px;min-height:52px}.mobilebrand{display:block;font-size:15px;font-weight:720}.bread{display:none}.topbar .save{display:none}.main{padding:19px 12px 38px}.pagehead{margin-bottom:15px}.pagehead p{font-size:15px}.bluehead{padding:13px 12px 0}.bluehead h2{font-size:17px}.bluefoot{font-size:11px}.bluefoot .meta{display:none}.graphwrap svg{min-width:510px}.formgrid,.cols2,.cols3,.trace-selector,.checkgrid{grid-template-columns:1fr}.panel,.flatcard{padding:15px}.sectionhead{margin:22px 0 12px}.sectionhead h2{font-size:21px}.sectionhead .meta{display:none}.field{font-size:14px}.placement-row{grid-template-columns:1fr minmax(125px,.7fr)}.actions{gap:6px}.legend{gap:10px}.panelhead{align-items:flex-start}.rule-row{grid-template-columns:minmax(0,1fr) 96px}.btn{padding:8px 11px}.toast{width:max-content;max-width:90vw}.mobnav{display:inline-flex}}
+@media(prefers-reduced-motion:no-preference){.btn,.navbtn,.sitepills button{transition:background .15s ease}.toast{animation:pop .2s ease}@keyframes pop{from{opacity:0;bottom:12px}to{opacity:1;bottom:18px}}}
+@media print{@page{margin:12mm;size:landscape}.shell,dialog,#toast{display:none!important}.fullprint{display:block!important}.briefsheet{font-size:11pt;color:#101e1c}.briefsheet h1{font-size:25pt}.briefsheet p,.briefsheet td,.briefsheet li{color:#172d28}.blueprint,.chip{print-color-adjust:exact;-webkit-print-color-adjust:exact}.briefsheet .graphwrap svg{min-width:0;max-height:185px}.briefsheet .bluefoot{display:none}.briefsheet .transcript{font-size:10pt}.briefsheet .transcript tr,.briefsheet h3,.blueprint{break-inside:avoid}.briefsheet h3{break-after:avoid}.briefsheet .transcript th,.briefsheet .transcript td{padding:4px}.bluehead button{display:none!important}.briefsheet .hint{font-size:10pt}}
+:root{--ink:#182f42;--forest:#154b68;--paper:#f4f7fa;--edge:#d5dfe9;--muted:#465f71;--accent:#ffd077}
+body{overflow-wrap:anywhere}.rail{background:#10273c;color:white;overflow:auto}.rail .brandmark{background:#992e36;border-radius:30%;color:#ffdb8b}.rail .brand{line-height:1.03}.rail .railcap,.rail .hint{color:#afd4e8}.rail .navbtn{color:#dbebf5}.rail .navbtn:hover{background:#203f58}.rail .navbtn.current{background:#234766;box-shadow:inset 3px 0 #ffc875;color:white}.rail .navbtn.current .icon{color:#8be5ff}.rail .btn{color:#173047}.eyebrow{color:#246381;margin-bottom:7px}.pagehead:before{display:none}.main{max-width:1350px}.btn.primary{background:#9c2936;border-color:#8c2230}.btn.primary:hover{background:#751827}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}.stack{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.call{padding:12px 16px;background:#e6f1f8;border-left:4px solid #347cab;border-radius:5px}.demo{background:linear-gradient(110deg,#10283f,#214960);color:#ffcf77;border-color:#ba3b48;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px}.demo p{color:#eef8ff;grid-area:2/1;font-size:15px}.demo button{grid-area:1/2/3;color:#13354a}.badge{background:#e0eff6;color:#135775}.warn,.bad{color:#9a2230}.warn{background:#fff0ee}.gap{margin-top:14px}.row,.inv{padding:15px 0;display:grid;gap:12px;align-items:center;border-bottom:1px solid var(--edge);grid-template-columns:minmax(0,1fr) auto}.inv{grid-template-columns:minmax(150px,1.2fr) minmax(145px,1fr) minmax(140px,.7fr) auto}.compact{padding:6px 9px;font-size:13px}.field{min-width:0;grid-template-columns:minmax(0,1fr)}.field input,.field textarea,.field select,#backup{min-width:0;width:100%;max-width:100%;font-size:15px;padding:9px;border:1px solid #b7c7d3;border-radius:6px;background:white}.mono{font:14px var(--mono);margin-top:6px}.shortcuts{margin-top:12px}summary{cursor:pointer;font-weight:600;color:#245674}.route{background:#19364d;border-color:#72cced}.log{overflow-wrap:anywhere}.result{border:2px solid #34678a}.result .log{border:0;padding:0}table{width:100%;table-layout:fixed;border-collapse:collapse;margin:10px 0;font-size:15px}th,td{padding:7px;text-align:left;border-bottom:1px solid var(--edge)}th{background:#e9f1f6}.mapbox{margin:14px 0;background:#0c1d2b;overflow:auto;border-radius:10px}.mapbox img{display:block;width:100%;min-width:1010px}dialog.large-dialog{width:min(1370px,95vw);max-width:95vw}.fullprint{display:none}.topbar{flex-wrap:wrap}input[type=checkbox]{width:auto}.mobnav{display:none}
+@media(max-width:1020px){.inv{grid-template-columns:1fr 1fr}.inv .btn{justify-self:start}.two{gap:12px}.demo{display:block}.demo button{margin-top:7px}}
+@media(max-width:780px){.two,.inv{grid-template-columns:minmax(0,1fr)}.mobnav{display:inline-flex}.rail{min-width:0}.topbar #status{width:100%}td,th{padding:3px}td select{padding:6px 1px!important;font-size:13px!important}}
+@media print{@page{size:letter portrait;margin:12mm}.fullprint canvas{display:block;max-width:100%;max-height:221mm;margin:6mm auto}.fullprint>section{break-before:page}.fullprint h2{margin-top:15px;break-after:avoid}.row,.panel,tr{break-inside:avoid}.route{background:white;color:#153548}.fullprint .row{padding:5px}.fullprint th,.fullprint td{font-size:10pt}.fullprint p{white-space:pre-line}}
+.subnav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--edge);padding-bottom:12px}.subnav .btn{background:transparent;color:#41596f;border-color:transparent}.subnav .active{color:#184c67;background:#dbeaf5}.navbtn small{margin-left:auto}.ok{color:#086040}.rollBand{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#152f45;color:#ffda88;padding:20px;border-radius:8px}.rollBand p{color:#d9eefe}.rollBand button:not(.primary){color:#122c40}.boxZ{border-left:3px solid #4684a1;background:#f3f7fa;padding:14px}.board{display:grid;grid-template-columns:minmax(205px,1fr) minmax(0,3fr);gap:18px;margin-top:18px;align-items:start}.tray{position:sticky;top:12px;background:#fff;border:1px solid var(--edge);padding:16px;border-radius:10px;max-height:86vh;overflow:auto}.workmat{padding:18px;border-radius:12px;background-color:#10273b;background-image:linear-gradient(#9cd8ff0e 1px,transparent 1px),linear-gradient(90deg,#9cd8ff0e 1px,transparent 1px);background-size:20px 20px;color:#eefaff}.workmat p{color:#d8f0fd}.origin{border-bottom:2px solid #dea654;padding:4px 0 12px;color:#ffda92;font-weight:650}.branch{margin:13px 0;font-size:15px;font-weight:600;color:#d2e1f4}.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.lane{padding:13px;background:#18374f;border-radius:6px;border-top:3px solid #89dafa}.lane:not(.dmz)>span{color:#a9e9ff}.dmz{border-color:#ffd27e}.dmz>span{color:#ffda93}.lane>span{font:14px var(--mono)}.lane>b{margin-right:5px}.lane .mono,.lane>small{color:#d2e7f4;font-size:13px}.lane .btn:not(.primary){background:transparent;color:#d4eaf8;border-color:#6593a8}.lane.over{background:#126777;outline:3px solid #eaba64}.emptydrop{text-align:center;padding:16px;margin-top:10px;border:1px dashed #61829c;border-radius:5px;color:#bed7e8;font-size:14px}
+.chipD{width:100%;display:flex;align-items:center;gap:9px;text-align:left;padding:10px;background:#fff;color:#173146;border:1px solid #ccdce5;border-radius:6px;margin-top:8px;font-weight:630;font-size:14px;cursor:grab;overflow-wrap:anywhere}.chipD span{flex:none;min-width:27px;padding:5px;text-align:center;background:#dbeef6;color:#215373;border-radius:4px;font:600 14px var(--mono)}.chipD small{display:block;font:13px var(--mono);color:#4b6878;margin-top:3px}.chipD em{margin-left:auto;font-style:normal;color:#527589}.chipD.picked{outline:3px solid #ebab3b}.chipD:hover{background:#eff8ff}.checks{display:grid;gap:4px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.checks label{padding:5px;background:#eaf3f8;font-size:14px}#run .panel,.modalpad .panel{padding:10px}.pagehead{margin-bottom:13px}.navbtn:disabled{opacity:.59}#steps .navbtn{font-size:14px}.two>*{min-width:0}#sequence{max-height:145px;overflow:auto}.rail .railfoot .btn{color:#1c3948}.panelhead{flex-wrap:wrap}.briefsheet .local-zone{break-inside:auto}
+@media(max-width:850px){.board{display:block}.tray{position:relative;top:auto;max-height:none;margin-bottom:12px}.rollBand{flex-wrap:wrap}.subnav .btn{padding:7px}.navbtn small{display:none}}
+@media print{.fullprint .panel{break-inside:auto;padding:10px}.fullprint .sheet-note,.fullprint .local-zone{break-inside:avoid}.fullprint .local-zone{font-size:10pt}.fullprint .sheet-note p{font-family:var(--mono)}}
+
+#zoneform [aria-invalid=true]{border:2px solid #a02136;background:#fffafa}#zoneform small.bad{font-size:14px;font-weight:550}#zoneform #preview{color:#145773}#zoneform #preview:empty,#zoneform #error:empty{display:none}
+</style></head><body><div id="studio"><h1>Network Studio</h1><p>If the activity does not open, check that JavaScript is enabled and reload the page.</p></div><dialog id="dialog" aria-label="Project tools"></dialog><div id="toast" role="status"></div><div id="print" class="fullprint briefsheet"></div><script>(() => {
+'use strict';
+const $=q=>document.querySelector(q), root=$('#studio'), dialog=$('#dialog');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico={
+ logo:'<path d="M3 7 12 2l9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/>',
+ setup:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h4m-4 3h7"/>',
+ place:'<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 7v5H5v4m7-4h7v4"/>',
+ permissions:'<path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5z"/><path d="m8 12 3 3 5-6"/>',
+ trace:'<path d="M2 13h5l3-8 4 14 3-8h5"/>',
+ brief:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7"/>',
+ file:'<path d="M3 7V5h7l2 2h9v12H3z"/>',check:'<path d="m4 12 5 5L20 6"/>',
+ disk:'<path d="M3 3h15l3 3v15H3zM7 3v7h10V3M7 21v-7h10v7"/>',
+ die:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="7.5" cy="7.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="16.5" cy="16.5" r="1"/>',
+ home:'<path d="m2 12 10-9 10 9M5 10v11h14V10m-10 11v-7h6v7"/>',biz:'<path d="M4 21V6h9v15m0-12h7v12M2 21h20M7 9h3m-3 4h3m-3 4h3m6-4h2m-2 4h2"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ save:'<path d="M6 18H5a4 4 0 0 1-1-8 7 7 0 0 1 13-3 5 5 0 0 1 3 9"/><path d="m9 16 3 3 6-7"/>',
+ expand:'<path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',
+ play:'<path d="m7 4 13 8-13 8z"/>',print:'<path d="M7 8V3h10v5M7 17H3V8h18v9h-4m-10-3h10v7H7z"/>',
+ download:'<path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/>',upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9 9c0-4 7-4 6 0-.3 2-3 2-3 5m0 3v.1"/>',stop:'<circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/>',
+ lab:'<path d="M9 3h6m-5 0v7l-6 10h16l-6-10V3M7 15h10"/>',reset:'<path d="M3 10a9 9 0 1 1 1 8m-1-14v6h6"/>'};
+const icon=(k)=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">'+(ico[k]||ico.grid)+'</svg>';
+
+function toast(message){const n=$('#toast');n.className='toast';n.textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{n.className='';n.textContent='';},3400);}
+const btn=(title,action,ic='',mode='',extra='')=>'<button type="button" class="btn '+mode+'" data-act="'+action+'" '+extra+'>'+(ic?icon(ic):'')+esc(title)+'</button>';
+const sel=(a,b)=>String(a)===String(b)?' selected':'';
+const opt=(v,t,cur)=>'<option value="'+esc(v)+'"'+sel(v,cur)+'>'+esc(t)+'</option>';
+
+const short=(v,n=24)=>v.length>n?v.slice(0,n-1)+'…':v;
+const heading=(name,sub='')=>'<div class="sectionhead"><div><h2>'+esc(name)+'</h2>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div></div>';
+const next=(i,title)=>'<div class="stagefoot">'+btn(title,'stage','', 'primary','data-to="'+i+'"')+'</div>';
+
+function modal(title,content,wide=false){dialog.className=wide?'large-dialog':'';dialog.innerHTML='<div class="modalpad"><div class="modalhead"><h2>'+esc(title)+'</h2>'+btn('Close','close','close')+'</div>'+content+'</div>';if(!dialog.open)dialog.showModal();}
+function close(){if(dialog.open)dialog.close();}
+
+function download(name,data,type){
+ const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+const DRAWS=[
+  null,
+  {
+    "employees": 5,
+    "shift": 3,
+    "pcs": 2,
+    "laptops": 1,
+    "count": 4,
+    "gear": "Connected sensors",
+    "task": "Check a reading before opening.",
+    "prompt": "What do your sensors measure?"
+  },
+  {
+    "employees": 8,
+    "shift": 5,
+    "pcs": 3,
+    "laptops": 2,
+    "count": 8,
+    "gear": "Handheld scanners",
+    "task": "Scan an item as it changes hands.",
+    "prompt": "What does the clerk scan?"
+  },
+  {
+    "employees": 12,
+    "shift": 6,
+    "pcs": 4,
+    "laptops": 2,
+    "count": 6,
+    "gear": "Cameras",
+    "task": "Review a clip after an item goes missing.",
+    "prompt": "What area do the cameras watch?"
+  },
+  {
+    "employees": 16,
+    "shift": 10,
+    "pcs": 6,
+    "laptops": 4,
+    "count": 3,
+    "gear": "Self-service kiosks",
+    "task": "Find the ticket a visitor just submitted.",
+    "prompt": "What does a visitor check in for?"
+  },
+  {
+    "employees": 20,
+    "shift": 12,
+    "pcs": 8,
+    "laptops": 4,
+    "count": 10,
+    "gear": "Tracking tags",
+    "task": "Locate equipment for the next job.",
+    "prompt": "What do these tags track?"
+  },
+  {
+    "employees": 30,
+    "shift": 18,
+    "pcs": 10,
+    "laptops": 8,
+    "count": 12,
+    "gear": "Work tablets",
+    "task": "Open an assigned job and mark a task complete.",
+    "prompt": "What task does the crew complete?"
+  }
+];
+
+const sites=['h','a','b'],biz=['a','b'];
+// Each activity supplies an employee, a private app and a job to test.
+const menu=[
+['Creature gym / Pokémon gym','Gym leader','Gym hours and challenge dates',
+ ['Challenge host','Challenge queue','Check trainers in and update their place in line.'],
+ ['Coach','Training journal','Record the skills a trainer practiced.']],
+['Vehicle recovery / repossession','Yard manager','Office hours and pickup instructions',
+ ['Driver','Recovery job list','Check which authorized pickup is next and update its status.'],
+ ['Vehicle clerk','Yard inventory','Log a vehicle’s arrival and assigned space.']],
+['Investigation office','Case supervisor','Office contacts and reporting hours',
+ ['Investigator','Case notebook','Record updates on an assigned case.'],
+ ['Evidence technician','Evidence log','Record who received an item and when.']],
+['Hero headquarters / Avengers Tower','Team leader','Public tours and events',
+ ['Trainer','Training calendar','Book rooms for team practice.'],
+ ['Coordinator','Team schedule','Update which team is on duty.']],
+['Restaurant / café','Shift manager','Menu and hours',
+ ['Server','Kitchen orders','Send an order to the kitchen and check its status.'],
+ ['Host','Table bookings','Reserve a table and mark when guests arrive.']],
+['Clinic / medical office','Clinic manager','Services and opening hours',
+ ['Receptionist','Appointment calendar','Book a visit and mark when the patient arrives.'],
+ ['Nurse','Care notes','Update a patient’s care notes.']],
+['Shop / jewelry, cars, pawn or other goods','Store manager','Product catalog',
+ ['Salesperson','Sales desk','Look up a price and record a sale.'],
+ ['Stock clerk','Stock list','Update an item count when a shipment arrives.']],
+['Art studio / gallery','Studio director','Exhibition dates',
+ ['Artist','Commission board','Record progress on a customer’s order.'],
+ ['Curator','Artwork inventory','Record which pieces are on loan.']],
+['Tourism / hotel','Guest services manager','Tours, rates and hours',
+ ['Tour guide','Tour bookings','Check guests in for a tour.'],
+ ['Front desk worker','Room bookings','Update room reservations.']],
+['School / training center','Program director','Public course list',
+ ['Teacher','Class register','Update attendance for a class.'],
+ ['Advisor','Course planner','Schedule a student’s next class.']],
+['Workshop / production facility','Production manager','Products and contact details',
+ ['Technician','Repair board','Update the status of a repair.'],
+ ['Quality inspector','Inspection log','Record whether a finished item passed inspection.']],
+['Build my own','Team leader','Hours and contact details',
+ ['Team member','Work list','Record progress on an assigned job.'],
+ ['Booking assistant','Appointment calendar','Schedule a visit and mark when the guest arrives.']]
+];
+// Name, destination, staff member's job, link, optional extra server.
+const kits=[
+['Security cameras','Video recorder','The supervisor reviews a clip after an item goes missing.','Wired'],
+['Room sensors','Room readings','The supervisor checks the room temperature before opening.','Wi-Fi'],
+['Work tablets','','Workers update today’s job away from their desks.','Wi-Fi'],
+['Visitor kiosks','Check-in desk','Visitors check in. The supervisor reviews the waiting list.','Wired'],
+['Equipment tags','Equipment locator','The supervisor locates equipment for the next job.','Wi-Fi']
+];
+const rights={none:'No access',read:'View',write:'View and edit'};
+const folders={records:'Business Records',pay:'Payroll'};
+function empty(){const site=()=>({roll:0,profile:'',activity:'',kit:'',name:'',role:'',lead:'',job:'',app:'',public:''});
+return {v:4,h:{owner:'',smart:'',job:'',roll:0},a:site(),b:site(),zones:[],positions:{},rules:[],rights:{},
+forward:'',reason:'',reflection:'',logs:[],passed:[false,false,false,false],rev:1,serial:0}}
+const prefix=k=>10*(sites.indexOf(k)+1),pool=z=>'192.168.'+z.n+'.',range=z=>pool(z)+z.first+' – '+pool(z)+z.last;
+function view(s){
+const site=k=>k==='h'?'Home':s[k].name||('Business '+sites.indexOf(k));
+const spec=k=>{
+const b=s[k],t=menu[+b.profile],j=t[3+(+b.activity)];
+return {role:b.role||j[0],lead:b.lead||t[1],job:b.job||j[2],app:b.app||j[1],pub:b.public||t[2],kit:kits[+b.kit]}};
+const ready=k=>s[k].roll>0&&(k==='h'||['profile','activity','kit'].every(a=>s[k][a]!==''));
+let groups=[],ds={},zs=Object.fromEntries(s.zones.map(z=>[z.id,z]));
+const pos=id=>s.positions[id]||{},zone=id=>zs[pos(id).z],ip=id=>zone(id)?pool(zone(id))+pos(id).host:'';
+const add=(k,t,name,count,link,actor,job)=>{
+const g={k,t,gid:k+t,name,count,link,actor,job,units:[]};
+for(let i=1;i<=count;i++){
+const id=g.gid+'_'+i;const d={...g,id,i};delete d.units;ds[id]=d;g.units.push(id)}
+groups.push(g)};
+if(ready('h')){
+add('h','work','Owner’s work laptop',1,'Wi-Fi','owner','Works remotely using a second sign-in check (MFA).');
+add('h','pc','Household PC',1,'Wired','none','Used for games and personal work.');
+add('h','smart',s.h.smart||'Character device',1,'Wi-Fi','none',s.h.job||'Choose its job.');
+add('h','extra','Smart speaker',Math.ceil(s.h.roll/2),'Wi-Fi','none','Plays music for the household.')}
+for(const k of biz.filter(ready)){
+const a=spec(k),r=DRAWS[s[k].roll],gear=a.kit;
+add(k,'staff',a.role+' · PC',r.pcs-1,'Wired',k+'staff',a.job);
+if(r.laptops>1)add(k,'mobile',a.role+' · laptop',r.laptops-1,'Wi-Fi',k+'staff',a.job);
+add(k,'lead',a.lead+' · laptop',1,'Wi-Fi',k+'lead','Checks the team’s work in '+a.app+'.');
+add(k,'pay','Payroll clerk · PC',1,'Wired',k+'pay','Checks and corrects employee pay.');
+add(k,'gear',gear[0],r.count,gear[3],gear[1]?'none':k+'staff',gear[2]);
+add(k,'file','File server',1,'Wired','none','Holds Payroll and Business Records.');
+add(k,'app',a.app+' · work server',1,'Wired','none','Private work app. '+a.job);
+if(gear[1])add(k,'extra',gear[1]+' · server',1,'Wired','none','Receives data from '+gear[0].toLowerCase()+'.');
+add(k,'web',a.pub+' · web server',1,'Wired','none','A page anyone on the internet can visit.')}
+const inventory=k=>groups.filter(g=>g.k===k);
+const devices=k=>inventory(k).flatMap(g=>g.units);
+const local=k=>s.zones.filter(z=>z.k===k);
+const ids=z=>devices(z.k).filter(i=>zone(i)===z);
+const roles=k=>['owner',k+'staff',k+'lead',k+'pay'];
+const actor=id=>id==='none'?'No signed-in employee':id==='owner'?'Owner':site(id[0])+' / '+({staff:spec(id[0]).role,lead:spec(id[0]).lead,pay:'Payroll clerk'}[id.slice(1)]);
+const label=z=>z.name+' · VLAN '+z.vlan;
+const short=id=>ds[id]?ds[id].name+(ds[id].count>1?' #'+ds[id].i:''):'Device';
+const title=id=>id==='net'?'Internet visitor':zs[id]?site(zs[id].k)+' / '+label(zs[id]):site(id[0])+' / '+short(id);
+const permission=(k,a,f)=>a==='none'?'none':s.rights[[k,a,f].join('|')]||'unknown';
+function trace({src,dst,who='none',f='pay',mfa=false}){
+const x=zone(src),y=zone(dst);
+if(!ds[dst]||!y||src===dst||src!=='net'&&(!x||!ds[src]))return {error:'Choose two different endpoints. Assign an IP and group to each device first.'};
+let path=[title(src)+(x?' ('+ip(src)+')':'')];
+const end=(yes,why)=>{
+if(yes)path.push(title(dst)+' ('+ip(dst)+')');
+return {yes,why,path:path.join(' → '),access:ds[dst].t==='file'?(yes?permission(y.k,who,f):'skip'):''}};
+if(x){
+path.push(label(x));
+if(ds[src].link==='Wi-Fi')path.push('Wi-Fi access point');
+if(x===y)return end(true,'Same VLAN and subnet. The local request skipped the routed rules.');
+if(x.k!==y.k){
+if(x.k!=='h')path.push(site(x.k)+' gateway','VPN to home');
+path.push('Home gateway');
+if(y.k==='h')return end(false,'Businesses cannot start connections to devices at home.');
+if(x.k==='h'&&src!=='hwork_1')return end(false,'Only the work laptop has a business VPN login.');
+if(x.k==='h'&&!mfa)return end(false,'Second sign-in check (MFA) missing.');
+if(x.k!=='h'&&s.forward!=='on')return end(false,'Home forwarding between businesses is off.');
+path.push('VPN to '+site(y.k));
+}}
+path.push(y.k==='h'?'Home gateway':site(y.k)+(!x||x.kind==='dmz'||y.kind==='dmz'?' firewall':' core switch'));
+const rules=s.rules.filter(r=>r.src===(x?.id||'net')&&[dst,y.id].includes(r.dst));
+const r=rules.find(r=>r.action==='block')||rules[0];
+if(!r)return end(false,'No matching allow. The default block applied.');
+if(r.action==='allow')path.push(label(y));
+return end(r.action==='allow','Rule '+(s.rules.indexOf(r)+1)+' · '+r.action.toUpperCase()+' · '+title(r.src)+' → '+title(r.dst)+' · '+r.why)}
+const deviceKit=k=>k+(spec(k).kit[1]?'extra':'app')+'_1';
+return {site,spec,ready,ds,zs,zone,ip,pos,inventory,devices,local,ids,roles,actor,label,short,title,permission,trace,deviceKit}
+}
+
+function review(s,k,V=view(s)){
+const {ready,ds,local,zone,ip,devices,trace,ids,inventory,roles,permission,deviceKit}=V;
+const arr=[],test=(text,pass,tab)=>arr.push({text,pass:Boolean(pass),tab});
+const home=k==='h',brief=ready(k)&&(home?[s.h.owner,s.h.smart,s.h.job]:[s[k].name]).every(n=>n.trim());
+test(home?'Name the owner and special device, describe its job and roll for home gear.':'Name the business, roll, then choose its type, job and equipment.',brief,0);
+if(!ready(k))return arr;
+const all=devices(k),groups=local(k);
+test('Give each group a name, a different VLAN and address prefix, and a reason for keeping it separate.',groups.length>=2&&groups.every(z=>z.name.trim()&&z.why.trim()&&groups.filter(a=>a.n===z.n||a.vlan===z.vlan||a.name.toLowerCase()===z.name.toLowerCase()).length===1),1);
+const placed=all.every(i=>zone(i)?.k===k&&validHost(zone(i),V.pos(i).host))&&new Set(all.map(ip)).size===all.length&&groups.every(z=>ids(z).length);
+test('Place every device with a unique IP in its range. Remove empty groups.',placed,2);
+const can=(src,dst)=>trace({src,dst,mfa:true}).yes;
+if(home){
+test('Keep the work laptop separate. No household device or internet visitor should be able to start a connection to it.',placed&&!can('net','hwork_1')&&all.filter(i=>i!=='hwork_1').every(i=>!can(i,'hwork_1')),2);
+return arr}
+const web=k+'web_1',file=k+'file_1',kit=deviceKit(k),app=k+'app_1';
+const each=(t,fn)=>all.filter(i=>ds[i].t===t||t==='staff'&&ds[i].t==='mobile').every(fn);
+test('Use a DMZ for the public page. Keep work devices and private services internal.',placed&&all.every(i=>zone(i).kind===(i===web?'dmz':'internal')),2);
+test('Visitors can reach the public page. Neither visitors nor that page can start connections to any private device here.',placed&&can('net',web)&&all.filter(i=>i!==web).every(i=>!can('net',i)&&!can(web,i)),3);
+test('All workers and supervisors can reach '+V.short(app)+'.',placed&&['staff','lead'].every(t=>each(t,i=>can(i,app))),3);
+test('Every '+V.spec(k).kit[0].toLowerCase().replace(/s$/,'')+' and supervisor can reach '+V.short(kit)+'. Equipment cannot connect to the file server or payroll PC.',placed&&each('gear',i=>can(i,kit)&&!can(i,file)&&!can(i,k+'pay_1'))&&each('lead',i=>can(i,kit)),3);
+test('Only this site’s payroll clerk can open and correct pay records. The clerk’s PC must reach the file server.',placed&&can(k+'pay_1',file)&&roles(k).every(id=>permission(k,id,'pay')===(id===k+'pay'?'write':'none')),3);
+test('Set Business Records rights for the owner and all local roles. Give the owner at least View. Employees granted access need a working path from their usual computer.',placed&&roles(k).every(id=>{const v=permission(k,id,'records');return v!=='unknown'&&(id==='owner'?v!=='none':v==='none'||each(id.slice(1),src=>can(src,file)))}),3);
+return arr}
+const validHost=(z,v)=>Number.isInteger(v)&&v>=z.first&&v<=z.last;
+function missions(V){
+const list=[];
+function add(name,src,dst,who=V.ds[src]?.actor||'none',f='pay',mfa=false){list.push({name,t:{src,dst,who,f,mfa}})}
+add('A public visit','net','aweb_1');
+add('Business 1 · '+V.spec('a').role+' at work','astaff_1','aapp_1');
+add('Business 2 · '+V.spec('b').kit[0]+' in use','bgear_1',V.deviceKit('b'));
+add('Owner working from home','hwork_1','bfile_1','owner','records',true);
+add('Payroll clerk on the payroll PC','apay_1','afile_1');
+add(V.spec('a').lead+' on the same PC','apay_1','afile_1','alead');
+add('Unattended PC · local payroll','astaff_1','afile_1');
+add('Unattended PC · other business','astaff_1','bfile_1','astaff','records');
+return list}
+function globalCheck(s,V){
+const errors=[];
+if(!s.forward||!s.reason.trim())errors.push('Choose whether businesses can contact each other through home and explain why.');
+for(const k of biz){
+const t=V.trace({src:'hwork_1',dst:k+'file_1',who:'owner',f:'records',mfa:true});
+if(!t.yes||!['read','write'].includes(t.access))errors.push('The owner needs Business Records at '+V.site(k)+' from the work laptop with MFA.');
+const other=k==='a'?'b':'a';
+if(V.devices(k).some(dst=>V.ds[dst].t!=='web'&&V.trace({src:other+'web_1',dst}).yes))errors.push('The other public page can reach a private device at '+V.site(k)+'.');
+if(V.inventory(other).find(g=>g.t==='gear').units.some(src=>['file_1','pay_1'].some(t=>V.trace({src,dst:k+t}).yes)))errors.push('Equipment at the other business can reach the payroll PC or file server at '+V.site(k)+'.');
+for(const id of V.roles(other).slice(1)){
+if(!['unknown','none'].includes(V.permission(k,id,'pay')))errors.push('Check the other business’s payroll rights at '+V.site(k)+'.');
+if(V.devices(other).some(src=>V.trace({src,dst:k+'file_1'}).yes)&&['records','pay'].some(f=>V.permission(k,id,f)==='unknown'))errors.push('The other site can reach '+V.site(k)+' files. Set both folder rights there for '+V.actor(id)+'.');
+}}
+return [...new Set(errors)]}
+const signature=t=>JSON.stringify([t.src,t.dst,t.who,t.f,t.mfa]);
+function current(s,V,l){
+if(!V.ds[l.t.dst]||l.t.src!=='net'&&!V.ds[l.t.src])return false;
+const ret=V.trace(l.t);
+return !ret.error&&['yes','why','path','access'].every(prop=>l.out[prop]===ret[prop])&&(!ret.access||l.label.includes(V.actor(l.t.who)+' · '+folders[l.t.f]))}
+
+const completed=(s,V,t)=>s.logs.some(l=>current(s,V,l)&&l.match&&signature(l.t)===signature(t));
+
+
+const demo=null;
+const e=esc,B=btn,key='ns4-'+(demo?'preview':'student'),button=(name,act,id='',style='',ic='')=>B(name,act,ic,style,'data-id="'+e(id)+'"');
+const each=(ls,fn)=>ls.map(fn).join(''),val=id=>$('#'+id).value,box=(label,control)=>'<label class="field">'+e(label)+control+'</label>';
+const txt=(label,id,v,ph='',len=70)=>box(label,`<input data-bind="${id}" maxlength="${len}" value="${e(v)}" placeholder="${e(ph)}">`);
+const note=(label,id,v)=>box(label,`<textarea data-bind="${id}" maxlength="1400">${e(v)}</textarea>`);
+const pick=(label,id,list,v,ph='')=>box(label,`<select id="${id}">${ph?opt('',ph,v):''}${each(list,([key,label])=>opt(key,label,v))}</select>`);
+const options=xs=>xs.map((v,i)=>[String(i),v]),head=(title,sub)=>`<header class="pagehead"><h1>${e(title)}</h1><p>${e(sub)}</p></header>`;
+let s,V,num=0,tab=0,k='h',selected=[],toastTimer,trial=null,lastResult,teacherPeek=false;
+const steps=['Home','Business 1','Business 2','Connect & test','Canva handoff'],icons=['home','biz','biz','trace','brief'];
+const allowed=n=>s.passed.slice(0,n).every(Boolean),checkTab=()=>k==='h'?3:4;
+function save(){
+let status='Saved on this browser';
+try{localStorage.setItem(key,JSON.stringify({s,num,tab}))}catch{status='Storage unavailable · use Backup'}
+if($('#status'))$('#status').textContent=status}
+function change(index=num,technical=true){
+if(index<4)s.passed[index]=false;s.passed[3]=false;
+if(technical){s.rev++;lastResult=null}
+V=view(s);save();rail()}
+function rail(){
+$('#steps').innerHTML=each(steps,(label,i)=>`<button data-act="jump" data-id="${i}" class="navbtn ${i===num?'current':''}" ${!allowed(i)?'disabled':''}>${icon(icons[i])}<span>${label}</span><small>${allowed(i)&&s.passed[i]?'✓':!allowed(i)?'🔒':''}</small></button>`)}
+function show(top=false){
+k=sites[num];V=view(s);
+root.innerHTML=`<div class="shell"><aside class="rail"><div class="brand"><span class="brandmark">${icon('logo')}</span>Network<br>Studio</div><div><div class="railcap">Guided build · 04</div><nav id="steps"></nav></div><div class="railfoot"><p class="hint">${demo?'Teacher preview':'Year 2 · Student'}<br>1 home · 2 businesses</p>${B('Project guide','guide','help')}</div></aside>
+<div class="work"><header class="topbar"><b>${demo?'Teacher preview':'Year 2'} &nbsp; / &nbsp; ${steps[num]}</b><div class="actions"><span class="hint" id="status"></span>${B('Backup','files','disk')}${B('Map','map','place')}${B('Help','guide','help','mobnav')}</div></header>
+<main class="main">${num<3?sitePage():num===3?hub():handoff()}</main></div></div>`;rail();save();if(top){window.scrollTo(0,0);$('.current')?.scrollIntoView({inline:'nearest',block:'nearest'})}}
+function jump(n,t=0){if(!allowed(n))return;num=n;tab=t;selected=[];show(true)}
+function subnav(names){return '<div class="subnav">'+each(names,(n,i)=>button((i+1)+'  '+n,'tab',i,tab===i?'active':''))+'</div>'}
+const nextTab=label=>'<div class="stagefoot">'+button(label+' →','tab',tab+1,'primary')+'</div>';
+function sitePage(){
+const home=k==='h';
+const names=['Inventory','Subnets','Place devices',...home?[]:['Access'],'Check'];
+if(!V.ready(k))tab=0;
+const notes=[home?'Start small. Name your character, invent a device for their home and roll for the rest of the household.':'Roll for the busiest shift. Choose what this business does. Change the names only if you want to.',
+'Plan how much room each group needs before moving any devices.','Drag a card into a group, then assign addresses. You can also select a card and choose Move here.',
+'Choose which connections may start and what each sign-in can do.'];
+const title=tab===0?(home?'Build your character’s home':'Build business '+num):tab===1?'Plan the subnets':tab===2?'Place and address devices':tab===checkTab()?'Check this site':'Write access rules';
+return `<div class="eyebrow">Site ${num+1} of 3 · ${e(V.site(k))}</div>${head(title,tab===checkTab()?'Review the client’s requirements and check your design. Passing unlocks the next step.':notes[tab])}
+${subnav(names)}${tab===0?brief():tab===1?plan():tab===2?board():tab===checkTab()?checkpoint():rulesPanel(k)+matrix(k,true)+nextTab('Check site')}`}
+function brief(){
+const home=k==='h',a=s[k],r=DRAWS[a.roll],rollBtn=B(r?'Roll again':home?'Roll home devices':'Roll staffing & devices','roll','die',r?'':'primary');
+let html=`<section class="panel stack">${home?`<div class="two">${txt('Character','h.owner',a.owner,'Who lives here?') }${txt('Special device','h.smart',a.smart,'A robot, smart mirror, AI assistant…')}</div>${txt('What does the special device do?','h.job',a.job,'Describe one job.',180)}`:txt('Business name',k+'.name',a.name,'Use a name from your world.')}
+<div class="rollBand"><div>${r?'<strong>Roll '+a.roll+'</strong><p>'+ (home?'1 work laptop · 1 household PC · 1 special device · '+Math.ceil(a.roll/2)+' smart speaker(s)':r.employees+' employees · '+r.shift+' on shift · '+r.pcs+' PCs · '+r.laptops+' laptops · '+r.count+' pieces of equipment')+'</p>':'<strong>Roll one die</strong><p>'+(home?'Find out how many smart speakers you have.':'Find out how many people and devices work this shift.')+'</p>'}</div>${rollBtn}</div></section>`;
+if(!r)return html;
+if(!home){
+const t=menu[+a.profile],m=V.spec(k);
+html+=`<section class="panel stack"><h2>Choose the work</h2>
+${pick('Which business is closest to yours?','profile',options(menu.map(p=>p[0])),a.profile,'Choose a starting point')}
+${a.profile!==''?pick('What does your team do?','activity',options(t.slice(3).map(j=>j[0]+' · '+j[2])),a.activity,'Choose a job'):''}
+${a.activity!==''?pick('Which equipment fits this site?','kit',options(kits.map(g=>r.count+' × '+g[0])),a.kit,'Choose equipment'):''}
+${V.ready(k)?`<div class="call"><strong>Opening shift</strong><p id="story">${e(story(k))}</p></div><details ${+a.profile===menu.length-1?'open':''}><summary>Make it yours · edit jobs and labels (optional)</summary><p class="hint">Keep one team, a supervisor and a payroll clerk. Blank fields use the starting labels.</p><div class="two gap">${each([['role','Team job title',t[3+(+a.activity)][0]],['lead','Supervisor title',t[1]],['job','What the team does',t[3+(+a.activity)][2]],['app','Private work app',t[3+(+a.activity)][1]],['public','What the public page shows',t[2]]],([key,n,v])=>txt(n,k+'.'+key,a[key],v,key==='job'?180:60))}</div></details>`:''}</section>`}
+return html+(V.ready(k)?'<div id="data">'+inventory()+'</div>'+requirements()+nextTab('Plan subnets'):'')}
+function story(k){const a=V.spec(k);return a.role+' uses '+a.app+'. '+a.job+' '+a.kit[2]+' The public page shows '+a.pub+'.'}
+function requirements(){return `<details class="gap" ${tab===0?'open':''}><summary>Client requirements · what will be checked?</summary>${each(review(s,k,V),t=>'<p class="gap">'+e(t.text)+'</p>')}</details>`}
+function inventory(){return `<section class="panel"><h2>${V.devices(k).length} devices to address</h2><p class="hint gap">${k==='h'?'The home gateway is already installed.':'One person uses each PC or laptop. A service is something a device can use, such as a calendar. Here, each service lives on its own server. The switch, firewall and Wi-Fi access point are already installed.'}</p>
+${each(V.inventory(k),g=>`<div class="row"><div><b>${g.count} × ${e(g.name)}</b> <small>· ${g.link}</small><p class="hint">${e(g.job)}</p></div>${button('Hint','hint',g.units[0],'compact','help')}</div>`)}</section>`}
+function plan(){return `<div class="two"><div>${inventory()}</div><section class="panel stack"><div class="panelhead"><h2>Groups</h2>${B('Add subnet','zone','place','primary')}</div><p>A VLAN gives a group a number on the switch. Each gets a subnet with a different address prefix. Devices in one group can reach each other directly.</p>
+<p>${k==='h'?'Protect the work laptop from the household.':'Plan for private work and a screened subnet (DMZ) for public access.'}</p>
+${each(V.local(k),z=>`<div class="boxZ"><b>${e(V.label(z))}</b> · ${z.kind.toUpperCase()}<p class="mono">${range(z)}</p><p>${e(z.why)}</p><div class="gap">${z.last-z.first+1} device addresses &nbsp; ${button('Edit','zone',z.id,'compact')}</div></div>`)}${requirements()}</section></div>${nextTab('Place devices')}`}
+function zoneForm(id){
+const z=V.zs[id]||{},field=(label,id,v,type='text')=>box(label,`<input id="${id}" required type="${type}" maxlength="36" value="${e(v)}">`);
+modal((id?'Edit':'Create')+' a subnet',`<form novalidate id="zoneform" data-id="${id||''}" class="stack">
+${field('Group name','groupName',z.name)}
+<div class="two">${field('VLAN number (1–4094)','vlan',z.vlan,'number')}
+${pick('Area','kind',[['internal','Internal'],...k==='h'?[]:[['dmz','DMZ · screened subnet']]],z.kind||'internal')}</div>
+${pick('Choose a unique address prefix','prefix',Array.from({length:10},(_,i)=>prefix(k)+i).filter(n=>!V.local(k).some(a=>a!==z&&a.n===n)).map(n=>[n,'192.168.'+n+'.…']),z.n,'Choose prefix')}
+<div class="call"><b id="reserved"></b><p>The gateway connects this group to other networks. Enter the last number of each device address, from 2 to 254. Both ends count. For 20 addresses, you could enter 2 and 21.</p></div>
+${id?'<p class="hint">Changing the prefix updates every device IP in this group.</p>':''}
+<div class="two">${field('First device number','first',z.first)}${field('Last device number','last',z.last)}</div>
+<p class="mono" id="preview" aria-live="polite"></p>${box('Why keep this group separate?','<textarea required id="why" maxlength="420">'+e(z.why)+'</textarea>')}
+<p class="bad" id="error" role="alert"></p><div class="actions"><button class="btn primary">Save subnet</button>${id?button('Delete group','delZone',id):''}</div></form>`);rangePreview()}
+function hostNumber(v){return /^\.?\d{1,3}$/.test(v.trim())?Number(v.trim().replace(/^\./,'')):NaN}
+function rangePreview(submit=false){
+const form=$('#zoneform'),id=form.dataset.id,n=+val('prefix'),first=hostNumber(val('first')),last=hostNumber(val('last')),name=val('groupName').trim(),vlan=+val('vlan'),why=val('why').trim();
+const z={n,k,first,last,name,vlan,why,kind:val('kind'),id:id||'z'+Date.now()},errors={},others=V.local(k).filter(v=>v.id!==id);
+const gate=n?pool(z)+'1':'Address ending in 1';
+$('#reserved').textContent=gate+' is reserved for the gateway in this lab.';
+if(!name)errors.groupName='Give this group a name.';
+else if(others.some(a=>a.name.toLowerCase()===name.toLowerCase()))errors.groupName='That group name is already used at this site. Choose another.';
+if(!Number.isInteger(vlan)||vlan<1||vlan>4094)errors.vlan='Enter a whole VLAN number from 1 to 4094.';
+else if(others.some(a=>a.vlan===vlan))errors.vlan='VLAN '+vlan+' already belongs to '+others.find(a=>a.vlan===vlan).name+'. Choose another number.';
+if(!n||n<prefix(k)||n>=prefix(k)+10||others.some(a=>a.n===n))errors.prefix=others.length>=10?'All 10 prefixes at this site are in use. Edit an existing subnet.':'Pick an unused prefix from the list.';
+for(const [key,v] of [['first',first],['last',last]]){
+if(v===1)errors[key]=gate+' belongs to the gateway. '+(key==='first'?'Start at 2 or higher.':'Choose a last number of 2 or higher.');
+else if(!Number.isInteger(v)||v<2||v>254)errors[key]='Enter the '+key+' device number from 2 to 254. Type only the final number, such as 10.';
+}
+if(!errors.first&&!errors.last&&last<first)errors.last='The last number must be '+first+' or higher. For one device, both numbers can be '+first+'.';
+if(id&&!errors.first&&!errors.last)for(const i of V.ids(V.zs[id])){
+const h=V.pos(i).host;if(!validHost(z,h))errors[h<first?'first':'last']='Include '+h+' in the range or move '+V.short(i)+' first.'}
+if(!why)errors.why='Explain why this group needs to be separate.';
+if(submit)form.dataset.checked='yes';
+for(const key of ['groupName','vlan','prefix','first','last','why']){
+const input=$('#'+key),msgId='err-'+key;
+let msg=$('#'+msgId);
+if(!msg){
+msg=document.createElement('small');msg.id=msgId;msg.className='bad';input.after(msg);
+input.setAttribute('aria-describedby',msgId);
+if(key==='first'||key==='last'){input.inputMode='numeric';input.placeholder=key==='first'?'e.g. 2':'e.g. 21'}
+}
+const warn=errors[key]&&(form.dataset.checked||input.value);
+msg.hidden=!warn;msg.textContent=warn?errors[key]:'';
+input.setAttribute('aria-invalid',warn?'true':'false');
+}
+$('#preview').textContent=errors.first||errors.last||errors.prefix?'':range(z)+' · '+(last-first+1)+' device address'+(first===last?'':'es');
+const problem=Object.keys(errors)[0];
+if(submit&&problem)$('#'+problem).focus();
+return problem?null:z}
+
+
+function batches(k,z){
+return V.inventory(k).map(g=>g.units.filter(id=>V.zone(id)===z)).filter(a=>a.length)}
+const ipList=units=>{
+const hosts=units.map(id=>V.pos(id).host).sort((a,b)=>a-b);
+return pool(V.zone(units[0]))+(hosts.length===1?hosts[0]:hosts.at(-1)-hosts[0]+1===hosts.length?hosts[0]+' – .'+hosts.at(-1):hosts.join(', .'))};
+function board(){
+const loose=batches(k),n=loose.flat().length;
+function chips(arr){return each(arr,units=>{
+const d=V.ds[units[0]],picked=selected[0]===d.id;
+return `<button type="button" class="chipD ${picked?'picked':''}" aria-pressed="${picked}" data-act="choose" data-units="${units.join(',')}" draggable="true"><span>${units.length}</span><div>${e(d.name)}<small>${V.zone(d.id)?ipList(units):d.link}</small></div><em>⠿</em></button>`})}
+return `<div class="actions gap">${B('Add subnet','zone','place') }${B('Try a connection','localTest','trace') }${k==='h'?B('Home rules','homeRules','permissions'):''}${B('Device list & hints','roster','help')}</div>
+<div class="board"><aside class="tray"><h2>Device tray</h2><p class="hint">${n} left to place · ${V.devices(k).length} total</p>${chips(loose)}${n?'':'<div class="gap">✓ Every device has an address.</div>'}
+${selected.length?'<div class="call gap"><b>Selected</b><p>'+e(V.ds[selected[0]].name)+'</p>Choose Move here on a group. You can move part of a stack.'+(V.zone(selected[0])?'<div class="actions gap">'+B('Edit IPs','reip')+B('To tray','unplace')+'</div>':'')+'</div>':''}</aside>
+<div class="workmat"><div class="origin">${icon(k==='h'?'home':'biz')} ${e(V.site(k))} &nbsp; / &nbsp; ${k==='h'?'Home gateway':'Internet → firewall & VPN gateway'}</div>
+${V.local(k).length?'':'<p class="gap">Add a subnet to make your first drop area.</p>'}
+${each(['internal','dmz'],kind=>{
+const zs=V.local(k).filter(z=>z.kind===kind);if(!zs.length)return '';
+return `<h3 class="branch">${kind==='dmz'?'Firewall · DMZ':k==='h'?'Home network · wired and Wi-Fi':'Core switch · wired and Wi-Fi'}</h3><div class="lanes">${each(zs,z=>`<section class="lane ${kind}" data-drop="${z.id}">
+<b>${e(z.name)}</b> <span>VLAN ${z.vlan}</span><div class="mono">${range(z)}</div><small>${V.ids(z).length} / ${z.last-z.first+1} addresses used</small>
+<div class="actions gap">${button('Edit group','zone',z.id,'compact') }${selected.length?button('Move here','drop',z.id,'primary compact'):''}</div>
+${chips(batches(k,z))||'<div class="emptydrop">Drop devices here</div>'}</section>`)}</div>`})}</div></div>${nextTab(k==='h'?'Check home':'Set access')}`}
+function moveForm(zid){
+const z=V.zs[zid],d=V.ds[selected[0]],original=V.zone(d.id);
+if(!d||z&&z.k!==d.k)return;
+modal(z?'Assign addresses · '+z.name:'Return devices to tray',`<form id="moveform" data-id="${zid}" class="stack">
+<h3>${e(d.name)}</h3><p>${e(d.job)}</p>
+${selected.length>1?`<label><input type="checkbox" id="all" checked> Select all ${selected.length} devices</label><div class="checks">${each(selected,i=>`<label><input type="checkbox" name="unit" value="${i}" checked> #${V.ds[i].i} ${V.ip(i)}</label>`)}</div>`:'<input type="checkbox" name="unit" checked hidden value="'+d.id+'">'}
+${z?`<p>Enter the last number of the first IP. Each selected device takes the next number in order. To choose individual IPs, move one device at a time.</p>
+${box(pool(z)+'___  ·  choose '+z.first+' to '+z.last,'<input type="number" id="host" required value="'+(original===z?V.pos(d.id).host:'')+'">')}<div id="sequence" class="mono"></div>`:''}
+<p id="error" class="bad" role="alert"></p><button class="btn primary">${z?'Place devices':'Return to tray'}</button></form>`);seq()}
+const chosen=()=>Array.from(document.querySelectorAll('[name=unit]:checked'),c=>c.value);
+function seq(){
+const ids=chosen(),z=V.zs[$('#moveform').dataset.id];if(!z)return;
+const used=V.ids(z).filter(id=>!ids.includes(id)).map(i=>'.'+V.pos(i).host);
+$('#sequence').innerHTML='In use &nbsp; '+(used.join(', ')||'None')+(val('host')?'<div class="gap">'+each(ids,(id,i)=>'#'+V.ds[id].i+' → '+pool(z)+(+val('host')+i)+'<br>')+'</div>':'')}
+const cond='Within a VLAN, devices connect directly. Between groups, a new request needs an allow rule. A matching block wins. Replies can return on an allowed connection.';
+const scope=r=>{const a=V.zs[r.src],dest=V.zs[r.dst]||V.zone(r.dst),b=dest?.k||V.ds[r.dst]?.k;
+return a&&a.k!==b?'x':b};
+function rulesPanel(which,edit=true){
+return `<section class="panel"><div class="panelhead"><h2>${which==='x'?'Rules between sites':'Connection rules'}</h2>${edit?B('Add rule','rule','permissions','primary'):''}</div>
+<p>${cond}</p>${edit?'<p class="hint gap">The core switch checks internal rules (ACLs). The firewall checks internet and DMZ traffic. At home the gateway checks rules.</p>':''}
+${each(s.rules,(r,i)=>which&&scope(r)!==which?'':`<div class="row"><div><span class="badge ${r.action==='block'?'warn':''}">${i+1} · ${r.action.toUpperCase()}</span> ${e(V.title(r.src))} → <b>${e(V.title(r.dst))}</b><p class="hint">${e(r.why)}</p></div>${edit?button('Edit','rule',i,'compact'):''}</div>`)}</section>`}
+function ruleForm(index){
+const r=s.rules[index]||{},zs=k?V.local(k):s.zones;
+modal('New connections',`<form class="stack" id="ruleform" data-id="${index??''}"><p>${cond}</p>
+${pick('Source group','rs',[...k?[['net','Internet visitor']]:[],...zs.map(z=>[z.id,V.title(z.id)])],r.src,'Choose source')}
+<div id="dest"></div>${pick('Decision','decision',[['allow','Allow'],['block','Block']],r.action,'Choose')}
+${box('Which job or privacy need does this serve?','<textarea required id="reason" maxlength="380">'+e(r.why)+'</textarea>')}
+<p id="error" role="alert" class="bad"></p><div class="actions"><button class="btn primary">Save rule</button>${r.src?button('Remove','deleteRule',index):''}</div></form>`);
+destChoices(r.dst)}
+function destChoices(cur){
+const source=V.zs[val('rs')],opts=(k?[k]:biz.filter(a=>a!==source?.k)).flatMap(a=>
+[...V.local(a).map(z=>[z.id,'Whole group · '+V.title(z.id)]),...V.devices(a).filter(i=>V.zone(i)).sort((a,b)=>V.ds[a].count-V.ds[b].count).map(i=>[i,V.title(i)])]);
+$('#dest').innerHTML=pick('Destination · service, device or entire group','rd',opts,cur,'Choose destination')}
+function matrix(site,edit,remote=false){
+const ids=remote?V.roles(site==='a'?'b':'a').slice(1):V.roles(site);
+return `<section class="panel"><h2>${e(V.site(site))} · File server</h2><p class="gap">${remote?'Accounts from the other business.':'The network rule decides whether a device can reach the server. These folder rights follow the employee who signs in.'} Blank means unspecified.</p>
+<table><thead><tr><th>Signed-in account</th><th>Business Records</th><th>Payroll</th></tr></thead><tbody>${each(ids,a=>`<tr><td>${e(V.actor(a))} ${edit&&!remote&&a!=='owner'?button('Hint','hint',a+'_1','compact'):''}</td>${each(Object.keys(folders),f=>{
+const path=site+'|'+a+'|'+f,x=s.rights[path];return '<td>'+(edit?'<label class="field"><select data-right="'+path+'" aria-label="'+e(V.actor(a)+' '+folders[f])+'">'+opt('','Choose',x)+each(Object.entries(rights),([v,label])=>opt(v,label,x))+'</select></label>':rights[x]||'Unspecified')+'</td>'})}</tr>`)}</tbody></table></section>`}
+function checkpoint(){
+const checks=review(s,k,V);
+return `<section class="panel"><div class="panelhead"><h2>Client requirements</h2>${B('Try a connection','localTest','trace')}</div>
+${each(checks,t=>'<div class="row"><div><b class="'+(t.pass?'ok':'bad')+'">'+(t.pass?'✓':'○')+' &nbsp;</b>'+e(t.text)+'</div>'+button('Review','tab',t.tab,'compact')+'</div>')}
+<p class="hint gap">Finish placement first. Then the checker can verify each device’s connections. Remote work is checked after both businesses are ready.</p>
+<div class="actions gap">${B('Approve site & open '+steps[num+1],'pass','check','primary')}</div></section>`}
+
+
+const accessLabel={...rights,skip:'No connection · folder check skipped',unknown:'Unspecified'};
+function incident(){return 'At '+V.site('a')+', the '+V.spec('a').role+' steps away with the PC still signed in. A visitor sits down. Could they use that connection to reach '+V.spec('a').app+', change anyone’s pay here or read Business Records at '+V.site('b')+'?'}
+function hub(){
+const errs=globalCheck(s,V),requests=missions(V),done=requests.filter(r=>completed(s,V,r.t)).length;
+const intro=head('Connect the three sites','Both businesses link to the home gateway. Set the rules, then test the entire design.')+subnav(['Home links','Predict & test','Final check']);
+if(tab===0)return intro+`<section class="panel stack"><h2>Home is the hub</h2><p>Each business has a private link (VPN) to home. Only the owner’s work laptop with a second sign-in check (MFA) can start remote work from home. Businesses cannot start requests to home devices.</p><div class="call"><b>Required job</b><p>The owner must be able to review Business Records at both businesses. Use connection rules and the folder settings you chose.</p></div>
+${pick('Should the home gateway pass requests from one business to the other?','forward',[['on','Yes, when a rule allows it'],['off','No, keep the two businesses separate']],s.forward,'Decide') }
+${note('What work needs this connection, or why keep the businesses separate?','reason',s.reason)}</section>
+${rulesPanel('x')}<details class="gap"><summary>Folder access for staff from the other business</summary><p>If you allow either team to reach the other file server, set these rights for that server. Payroll stays private to each business.</p>${each(biz,a=>matrix(a,true,true))}</details><div class="actions gap">${B('Check links','linkcheck','check')}${B('Try any connection','localTest','trace')}</div>${nextTab('Predict & test')}`;
+const summary=`<div class="call gap"><b>${done} / ${requests.length} predictions matched</b><p>Predict each request correctly on the current design. Retry as often as you like. After edits, only tests with the same path, decision and folder outcome still count.</p></div>`;
+if(tab===1)return intro+summary+`${errs.length?'<p class="bad gap">Your home links need a check before final approval. '+B('See checks','linkcheck')+'</p>':''}
+<section class="panel"><div class="panelhead"><h2>Test requests</h2>${B('Try any connection','localTest','trace')}</div>
+${each(requests,(r,i)=>(i===6?'<h3 class="gap">The unattended computer</h3><p class="gap">'+e(incident())+'</p>':'')+`<div class="row"><div><b>${completed(s,V,r.t)?'✓ ':i+1+'. '}${e(r.name)}</b><p class="hint">${e(V.title(r.t.src)+' → '+V.title(r.t.dst))}</p></div>${button('Predict','mission',i,'','trace')}</div>`)}</section>
+${history()}${nextTab('Final check')}`;
+return intro+summary+`<section class="panel stack"><h2>Explain the unattended PC</h2><p>${e(incident())}</p>
+${note('Cite two test numbers. Where does access stop, and why? Suggest one change that still lets the worker finish the job.','reflection',s.reflection)}
+<p class="hint">Being able to connect does not prove someone read a file, changed data or spread an infection.</p></section>${history()}<section class="panel stack"><h2>Ready for Canva?</h2><p>The check covers site requirements, home links, eight predictions and a written response. Your teacher reviews your explanations and creative choices.</p><div class="actions">${B('Check & unlock Canva','approve','check','primary')}</div></section>`}
+function errorsList(errors){return errors.length?'<ul>'+each(errors,t=>'<li>'+e(t)+'</li>')+'</ul>':'<p>✓ All connection checks passed.</p>'}
+function issues(){
+return [...sites.flatMap(a=>review(s,a,V).filter(v=>!v.pass).map(v=>V.site(a)+' · '+v.text)),...globalCheck(s,V),
+...missions(V).filter(r=>!completed(s,V,r.t)).map(r=>'Predict again · '+r.name),...s.reflection.trim()?[]:['Explain what happened at the unattended PC.']]}
+function logCard(l){
+return `<article class="log"><b>#${l.n} · ${l.match?'Matched':'Try again'} · ${current(s,V,l)?'Current':'Earlier'} design</b><p>${e(l.label)}</p>
+<div class="route">${e(l.out.path)}</div><p>Prediction · ${e(l.pred)} · ${e(l.claim)}</p>
+<h3 class="gap">${l.out.yes?'Connected':'Blocked'}${l.out.access?' · '+accessLabel[l.out.access]:''}</h3><p>${e(l.out.why)}</p>
+<small>${e(l.detail)}</small></article>`}
+function history(){return '<details class="panel"><summary>Test history · '+s.logs.length+' results</summary>'+each(s.logs,logCard)+'</details>'}
+function testForm(){
+const t=trial,forced=t.mission!=null,source=V.ds[t.src],file=V.ds[t.dst]?.t==='file';
+const srcs=(k?[k]:sites).flatMap(a=>V.devices(a).filter(i=>V.zone(i)).map(i=>[i,V.title(i)+' · '+V.ip(i)]));
+const users=['none','owner',...biz.filter(V.ready).flatMap(a=>V.roles(a).slice(1))];
+modal(forced?missions(V)[t.mission].name:'Test any connection',`<form id="run" class="two">
+<section class="stack">
+${forced?'<div class="call"><b>From</b><p>'+e(V.title(t.src))+(t.src==='hwork_1'?' · MFA complete':'')+'</p><b>To</b><p>'+e(V.title(t.dst))+'</p>'+(file?'<b>Account and folder</b><p>'+e(V.actor(t.who)+' · '+folders[t.f])+'</p>':'')+'</div>':
+pick('From','src',[['net','Internet visitor'],...srcs],t.src,'Choose device')+pick('To','dst',srcs,t.dst,'Choose device')+
+(t.src==='hwork_1'?'<label><input type="checkbox" id="mfa" '+(t.mfa?'checked':'')+'> MFA complete</label>':'')+
+(file?(source?.actor&&source.actor!=='none'?pick('Signed-in account','who',users.map(a=>[a,V.actor(a)]),t.who):'<p>No signed-in employee</p>')+pick('Folder','folder',Object.entries(folders),t.f):'')}
+${source?'<p>'+e(source.job)+'</p>':''}<details><summary>Look up your design</summary>${[t.src,t.dst].filter(i=>V.zone(i)).map(i=>'<p>'+e(V.short(i)+' · '+V.label(V.zone(i))+' · '+V.ip(i))+'</p>').join('')}${rulesPanel(k,false)}${file?matrix(t.dst[0],false,t.who!=='owner'&&biz.includes(t.who[0])&&t.who[0]!==t.dst[0]):''}</details>
+</section><section class="stack">
+${pick('Will the device reach the destination?','predict',[['yes','Yes'],['no','No']],'','Predict first')}
+${file?pick('What can this account do in the folder?','grant',Object.entries(accessLabel),'','Predict folder access'):''}
+${box('What rule, group or sign-in led to your prediction?','<textarea required id="claim" maxlength="560"></textarea>')}
+<p id="error" role="alert" class="bad"></p><button class="btn primary">Run connection</button></section></form>`,true)}
+function run(){
+const t=trial,claim=val('claim').trim(),a=$('#grant')?.value||'',yes=val('predict')==='yes';
+if(!val('predict')||!claim||$('#grant')&&!a)return error('Make both requested predictions and give a reason first.');
+const out=V.trace(t);if(out.error)return error(out.error);
+const label=V.title(t.src)+' → '+V.title(t.dst)+(a?' · '+V.actor(t.who)+' · '+folders[t.f]:'')+(t.src==='hwork_1'?' · MFA '+(t.mfa?'complete':'missing'):'');
+const pred=(yes?'Connect':'Stop')+(a?' · '+accessLabel[a]:'');
+const detail=out.access==='skip'?'No path to the server. The login was never checked.':out.access==='unknown'?'You have not specified what this account can see or change.':a?V.actor(t.who)+' · '+folders[t.f]+' · '+accessLabel[out.access]:'Connection only. Actions inside this service were not tested.';
+const l={t:{...t},claim,out,label,pred,detail,n:++s.serial,rev:s.rev,match:yes===out.yes&&a===out.access};
+s.logs.unshift(l);if(s.logs.length>120)s.logs.pop();
+if(s.passed[3]&&missions(V).some(r=>!completed(s,V,r.t)))s.passed[3]=false;
+show();modal('Connection result',logCard(l)+'<div class="actions">'+B('Retry','retry','reset')+B('Change the request','custom','trace')+B('Done','close','check','primary')+'</div>')}
+
+
+function mapImage(){
+const c=document.createElement('canvas'),g=c.getContext('2d'),W=1320,step=428,blue='#7edfff',gold='#ffcf77',red='#f68378',light='#ebf7fc';
+function wrap(str,w,size=17,bold=false){
+g.font=(bold?'bold ':'')+size+'px "Segoe UI", sans-serif';
+let row='',lines=[];for(const word of String(str).split(/\s+/)){
+if(row&&g.measureText(row+' '+word).width>w){lines.push(row);row=''}
+for(const ch of (row?' ':'')+word){if(g.measureText(row+ch).width>w){lines.push(row);row=''}row+=ch}
+}return lines.concat(row)}
+function line(x,y,a,b,color,dashed=false){g.beginPath();g.setLineDash(dashed?[7,5]:[]);g.moveTo(x,y);g.lineTo(a,b);g.strokeStyle=color;g.lineWidth=2;g.stroke();g.setLineDash([])}
+function box(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
+function label(str,x,y,size,color=light,bold=false,center=false){g.font=(bold?'bold ':'')+size+'px "Segoe UI",sans-serif';g.textAlign=center?'center':'left';g.fillStyle=color;g.fillText(str,x,y)}
+const order=['a','h','b'],names=order.map(k=>wrap(k==='h'?(s.h.owner||'Owner')+' · Home':V.site(k),375,22,true));
+const head=78+Math.max(...names.map(n=>n.length))*29;
+function paint(draw){
+let h=0;
+order.forEach((k,j)=>{
+const x=32+j*step,mid=x+200,accent=k==='h'?gold:blue;let y=78;
+if(draw){
+box(x,y,400,head,'#1c3851');box(x,y,400,4,accent);
+label(k==='h'?'VPN HUB':'BUSINESS '+(k==='a'?1:2),x+14,y+27,15,accent,true);
+names[j].forEach((n,i)=>label(n,x+14,y+56+i*29,22,light,true));
+label(k==='h'?'Home gateway · forwarding '+(s.forward==='on'?'on':'off'):'Internet → firewall / VPN gateway',x+14,y+head-16,17);
+if(k!=='h'){line(mid,78,mid,40,gold,true);line(mid,40,660,40,gold,true);line(660,40,660,78,gold,true);label('Private VPN link',(mid+660)/2,29,16,gold,true,true)}
+}
+let root=y+head;y=root+25;
+for(const kind of ['dmz','internal','open']){
+const loose=batches(k);
+const groups=kind==='open'?(loose.length?[null]:[]):V.local(k).filter(z=>z.kind===kind);
+if(!groups.length)continue;
+const col=kind==='internal'?blue:kind==='dmz'?gold:red;
+if(draw){
+if(kind!=='open'){line(x+7,root,x+7,y,accent);line(x+7,y,x+29,y,accent)}
+label(kind==='internal'?(k==='h'?'Home LAN + Wi-Fi':'Core switch + Wi-Fi access point'):kind==='dmz'?'Firewall · screened subnet':'Still to place',x+32,y+6,17,col,true)
+}
+const top=y+10;y+=21;
+for(const z of groups){
+const contents=[],add=(str,size,color,bold)=>wrap(str,336,size,bold).forEach(text=>contents.push({text,size,color,bold}));
+const ds=(z?batches(k,z):loose).map(a=>({...V.ds[a[0]],count:a.length}));
+if(z){add(V.label(z),18,col,true);add(range(z),15,'#b9d0e4')}
+if(!ds.length)add('Empty group',16,light);
+for(const d of ds)add(d.count+' × '+d.name+(d.link==='Wi-Fi'?'  [Wi-Fi]':''),16,light);
+const height=16+contents.length*24;
+if(draw){
+if(z){line(x+29,top,x+29,y+17,col);line(x+29,y+17,x+44,y+17,col)}
+box(x+44,y,356,height,'#172d42');box(x+44,y,3,height,col);
+contents.forEach(({text,size,color,bold},i)=>label(text,x+54,y+26+24*i,size,color,bold))
+}
+y+=height+11;
+}y+=14}
+if(!V.ready(k)&&draw)label('Inventory pending',x+16,y+20,17);
+h=Math.max(h,y);
+});return h+50}
+const height=paint(false);c.width=W*2;c.height=height*2;g.scale(2,2);
+box(0,0,W,height,'#0c1d2b');for(let i=0;i<W;i+=24)box(i,0,1,height,'#122536');for(let i=0;i<height;i+=24)box(0,i,W,1,'#122536');
+paint(true);label('Lines show connections. Access depends on your rules. Unmarked devices use a wired link.',32,height-23,17,'#bfdae8');return c}
+function mapView(){return `<div class="mapbox"><img alt="Home links the two businesses by VPN. Device groups are listed in the text outline below." src="${mapImage().toDataURL()}"></div>`}
+
+const briefText='Rebuild this outline in Canva using your character’s colors, icons and language. Keep the network labels readable. Show both private links, public and internal areas, device counts, VLANs and IP ranges. Explain why each group is separate. Draw examples of allowed and blocked paths. Show what each employee can do in the two folders. Use the incident and two numbered tests to explain where access stops.';
+function outline(){
+return each(sites,a=>`<h2 class="gap">${e(V.site(a))}</h2><p>${e(a==='h'?s.h.job:V.ready(a)?story(a):'No inventory yet.')}</p>
+${each(V.local(a),z=>`<div class="local-zone"><b>${e(V.label(z))} · ${z.kind.toUpperCase()} · ${range(z)}</b><p>${e(z.why)}</p>
+${each(batches(a,z),list=>`<div class="sheet-note"><b>${list.length} × ${e(V.ds[list[0]].name)}</b> · ${e(V.ds[list[0]].link)}<p>${e(list.map(i=>'#'+V.ds[i].i+'  '+V.ip(i)).join('   ·   '))}</p></div>`)}</div>`)}`)}
+function notes(){
+return outline()+rulesPanel('',false)+'<p>Forwarding through home · '+e(s.forward||'undecided')+' · '+e(s.reason)+'</p>'+each(biz.filter(V.ready),k=>matrix(k,false)+(biz.every(V.ready)?matrix(k,false,true):''))}
+function handoff(){return head('Ready to build in Canva','Network and prediction checks passed. Your teacher will review your explanations.')+
+`<div class="call"><p>${briefText}</p></div><div class="actions gap">${B('Save reference map (PNG)','png','download','primary') }${B('Print / PDF packet','print','print')}${B('Save project','save','disk')}</div>
+${mapView()}<details class="panel"><summary>Site details, individual IPs, rules and permissions</summary>${notes()}</details>${history()}<section class="panel"><h2>Incident</h2><p>${e(incident())}</p><p class="gap">${e(s.reflection)}</p></section>`}
+window.onbeforeprint=()=>{
+const d=$('#print');d.innerHTML='<h1>'+e(s.h.owner||'Network Studio')+' · '+(allowed(4)?'Canva packet':'Draft')+'</h1>';
+d.append(mapImage());const rest=document.createElement('section');
+rest.innerHTML=notes()+(allowed(4)?'<h2>Incident</h2><p>'+e(incident())+'</p><p>'+e(s.reflection)+'</p><h2>Canva checklist</h2><p>'+briefText+'</p>':'')+'<h2>Tests on this design</h2>'+each(s.logs.filter(v=>current(s,V,v)),logCard);
+d.append(rest)};
+function guide(){
+modal('Project guide',`<div class="stack"><h3>Build one site at a time</h3><p>Begin at home. Then roll once per business. The roll decides how many people and devices work the busiest shift. You choose a job and equipment. Their labels and duties are included. Edit them to fit your character.</p>
+<h3>Plan a group, then place its devices</h3><p>Each VLAN gets a subnet with its own address prefix. Pick a first and last device number. Drag or select a stack and move all or part. Enter a starting number and check the individual IPs before confirming.</p>
+<h3>Test the job and the boundary</h3><p>Devices in one group connect directly. Between groups an ACL is a list of allowed or blocked connections. A DMZ keeps public services separate. A login controls what an employee can do inside a file folder.</p>
+<h3>Check each site</h3><p>Read the requirements in Inventory. Pass the site check to unlock the next. Edits may require a recheck. Later sites keep their designs. Before Canva, pass eight predictions and write an incident explanation. Only tests that still match your paths and decisions count after an edit. The latest 120 tests stay in your history.</p>
+<h3>Limits of the simulation</h3><p>Only connection paths and file folder permissions are tested. The checker cannot grade your reasoning or simulate malware. No real connections run. Use fictional names. Keep a backup before leaving this device.</p></div>`)}
+function hint(id,n=1){
+const d=V.ds[id],privacy=['staff','mobile','lead','pay','file'].includes(d.t);
+const qs=[d.job+' What would fail during the shift or at home if this device went offline?',
+d.t==='web'?'Who needs to reach this page from outside? What else shares its network?':'Which device or service has information this job needs? Which one starts the connection?',
+privacy?'Would reading be enough, or must someone change a record? What if another employee signed in on this PC?':'If someone took control of this device, what could they reach directly in the same group?'];
+modal('Think it through · '+d.name,each(qs.slice(0,n),q=>'<p class="call gap">'+e(q)+'</p>')+'<div class="gap">'+(n<3?button('Next question','moreHint',id+'|'+(n+1)):B('Return to design','close'))+'</div>')}
+function files(){
+modal('Project backup',`<div class="stack"><p>Save a file before closing or switching devices. Only one person should edit a copy at a time. Both guided editions use version 4 project files. Earlier versions use a different format.</p>
+<div class="actions">${B('Save project','save','download','primary') }${B('Open project','import','upload')}<input hidden type="file" accept=".json" id="upload"></div>
+<details><summary>Use a text backup instead</summary><textarea rows="4" id="backup" aria-label="Backup text">${e(JSON.stringify(s))}</textarea><div class="actions">${B('Select text','copy') }${B('Restore text','paste')}</div></details>
+<div class="actions">${B('Start blank','blank','reset')}${demo?B('Reset Stark preview','demo','reset'):''}</div></div>`)}
+
+
+function fresh(p,preview=false){
+s=p;V=view(s);selected=[];num=preview?1:0;tab=preview?2:0;close();show(true)}
+function clean(){
+V=view(s);for(const i of Object.keys(s.positions))if(!V.ds[i])delete s.positions[i];
+s.rules=s.rules.filter(r=>V.ds[r.dst]||V.zs[r.dst]);selected=[];change();show()}
+function error(msg){$('#error').textContent=msg}
+const recheck='Keep existing groups, matching devices and rules? Devices no longer in the inventory and rules aimed at those devices will be removed. You will need to check this site again.';
+function pass(){
+const err=review(s,k,V).filter(t=>!t.pass);if(err.length)return modal('Still to check',errorsList(err.map(t=>t.text)));
+s.passed[num]=true;jump(num+1);toast(steps[num-1]+' passed. '+steps[num]+' is open.')}
+document.addEventListener('click',ev=>{
+const b=ev.target.closest('[data-act]');if(!b)return;
+const {id,act,units}=b.dataset;
+switch(act){
+case 'close':close();break;
+case 'jump':jump(+id);break;
+case 'tab':if(k&&+id&&!V.ready(k)){toast(k==='h'?'Roll the home devices first.':'Roll and choose the team and equipment first.');break}
+jump(num,+id);break;
+case 'roll':if(!s[k].roll||confirm('Roll again? '+recheck)){s[k].roll=1+Math.floor(Math.random()*6);clean()}break;
+case 'guide':guide();break;
+case 'hint':hint(id);break;
+case 'moreHint':{const [i,n]=id.split('|');hint(i,+n);break}
+case 'map':modal('Current design',mapView()+'<details><summary>Devices, IPs, rules and permissions</summary>'+notes()+'</details>',true);break;
+case 'roster':modal('Device guide',inventory()+requirements());break;
+case 'zone':zoneForm(id);break;
+case 'delZone':if(confirm('Return devices to the tray and remove rules for this group?')){
+for(const i of V.ids(V.zs[id]))delete s.positions[i];
+s.zones=s.zones.filter(z=>z.id!==id);s.rules=s.rules.filter(r=>r.src!==id&&r.dst!==id);close();clean()}break;
+case 'choose':selected=selected.join(',')===units?[]:units.split(',');show();if(selected.length&&innerWidth<810)$('.tray .call')?.scrollIntoView({block:'start'});break;
+case 'drop':moveForm(id);break;
+case 'unplace':moveForm('');break;
+case 'reip':moveForm(V.zone(selected[0]).id);break;
+case 'homeRules':modal('Home gateway',rulesPanel('h'));break;
+case 'rule':ruleForm(id);break;
+case 'deleteRule':s.rules.splice(+id,1);close();change();show();break;
+case 'pass':pass();break;
+case 'linkcheck':modal('Check home links',errorsList(globalCheck(s,V)));break;
+case 'approve':{const errs=issues();if(errs.length)modal('Before Canva',errorsList(errs));else{s.passed[3]=true;jump(4)}break}
+case 'localTest':trial={src:'',dst:'',who:'none',f:'pay',mfa:false};testForm();break;
+case 'mission':trial={...missions(V)[+id].t,mission:+id};testForm();break;
+case 'retry':testForm();break;
+case 'custom':delete trial.mission;testForm();break;
+case 'files':files();break;
+case 'save':download('Network-Project-v4.json',JSON.stringify(s,null,2),'application/json');break;
+case 'copy':$('#backup').select();break;
+case 'import':$('#upload').click();break;
+case 'paste':restore(val('backup'));break;
+case 'blank':case 'demo':if(confirm('Replace this draft? Save a backup first to keep it.'))fresh(act==='demo'?demo():empty(),act==='demo');break;
+case 'png':if(allowed(4))mapImage().toBlob(b=>download('Network-map.png',b,'image/png'));break;
+case 'print':window.print();break;
+}});
+let drag=null;
+document.addEventListener('dragstart',ev=>{
+const card=ev.target.closest('[data-units]');if(!card)return;
+drag=card.dataset.units.split(',');ev.dataTransfer.effectAllowed='move';ev.dataTransfer.setData('text/plain',card.dataset.units)});
+function endDrag(){drag=null;document.querySelectorAll('.over').forEach(n=>n.classList.remove('over'))}
+document.addEventListener('dragover',ev=>{const z=ev.target.closest('[data-drop]');if(z&&drag){ev.preventDefault();z.classList.add('over')}});
+document.addEventListener('dragleave',ev=>{const z=ev.target.closest('[data-drop]');if(z&&!z.contains(ev.relatedTarget))z.classList.remove('over')});
+document.addEventListener('dragend',endDrag);
+document.addEventListener('drop',ev=>{const z=ev.target.closest('[data-drop]');if(!z||!drag)return;
+ev.preventDefault();selected=drag;endDrag();show();moveForm(z.dataset.drop)});
+document.addEventListener('input',ev=>{
+const f=ev.target,p=f.dataset.bind;
+if(p){
+if(p.includes('.')){const [site,key]=p.split('.');s[site][key]=f.value;change(num,false);
+if($('#data'))$('#data').innerHTML=inventory();if($('#story'))$('#story').textContent=story(k)}
+else{s[p]=f.value;change(3,false)}}
+if(f.closest('#zoneform'))rangePreview();
+if(f.closest('#moveform')){
+if(f.id==='all')document.querySelectorAll('[name=unit]').forEach(n=>n.checked=f.checked);
+if(f.name==='unit'&&$('#all'))$('#all').checked=chosen().length===selected.length;
+seq()}
+});
+document.addEventListener('change',async ev=>{
+const el=ev.target,id=el.id,v=el.value;
+if(['profile','activity','kit'].includes(id)){
+const a=s[k],was=V.ready(k);
+if(was&&(!v||!confirm('Change the shift? '+recheck+(id==='kit'?'':' Custom job labels will reset.')))){show();return}
+a[id]=v;
+if(id!=='kit'){a.role=a.lead=a.job=a.app=a.public='';if(id==='profile')a.activity=was?'0':''}
+clean()}
+if(el.dataset.right){s.rights[el.dataset.right]=v;change()}
+if(id==='forward'){s.forward=v;change()}
+if(id==='rs')destChoices();
+if(['src','dst','who','folder','mfa'].includes(id)){
+trial[id==='folder'?'f':id]=id==='mfa'?el.checked:v;
+if(id==='src'){trial.who=V.ds[v]?.actor||'none';trial.mfa=false}
+testForm();$('#'+id)?.focus()}
+if(id==='upload'&&el.files[0]){
+try{restore(await el.files[0].text())}catch{toast('Cannot read file. Try a text backup.')}el.value=''}
+});
+function zoneValid(z){
+return [z.vlan,z.first,z.last,z.n].every(Number.isInteger)&&z.vlan>=1&&z.vlan<=4094&&z.first>=2&&z.last<=254&&z.last>=z.first&&z.n>=prefix(z.k)&&z.n<prefix(z.k)+10}
+document.addEventListener('submit',ev=>{
+ev.preventDefault();const form=ev.target,id=form.dataset.id;
+if(form.id==='run')return run();
+if(form.id==='zoneform'){
+const z=rangePreview(true);if(!z)return;
+if(id)Object.assign(V.zs[id],z);else s.zones.push(z)}
+if(form.id==='moveform'){
+const ids=chosen(),z=V.zs[id];if(!ids.length)return error('Select at least one device.');
+if(z){
+const first=+val('host'),last=first+ids.length-1;
+if(!validHost(z,first)||!validHost(z,last))return error('These addresses would fall outside the range. Change the starting number, select fewer devices or expand the range.');
+const clash=V.ids(z).find(i=>!ids.includes(i)&&V.pos(i).host>=first&&V.pos(i).host<=last);
+if(clash)return error(V.ip(clash)+' already belongs to '+V.short(clash)+'. Choose a free address.');
+ids.forEach((i,n)=>s.positions[i]={z:id,host:first+n})
+}else ids.forEach(i=>delete s.positions[i]);selected=[]}
+if(form.id==='ruleform'){
+const r={src:val('rs'),dst:val('rd'),action:val('decision'),why:val('reason').trim()};
+if(!r.src||!r.dst||!r.action||!r.why)return error('Choose both ends, a decision and a reason.');
+if(r.src===r.dst||V.zone(r.dst)?.id===r.src)return error('Devices in the same group already connect locally. A routed rule cannot block them.');
+if(id===''){if(s.rules.length>=500)return error('Rule limit reached. Edit or delete a rule.');s.rules.push(r)}
+else s.rules[+id]=r}
+close();change();show()});
+
+
+function parse(raw){
+if(raw.length>3200000)throw Error();
+return JSON.parse(raw,(key,v)=>['__proto__','prototype','constructor'].includes(key)?undefined:v)}
+function verify(p){
+function ok(v){if(!v)throw Error()}
+const str=(a,n=200)=>typeof a==='string'&&a.length<=n;
+const index=(a,n)=>a===''||typeof a==='string'&&String(+a)===a&&Number.isInteger(+a)&&+a>=0&&+a<n;
+ok(p.v===4&&['owner','smart','job'].every(i=>str(p.h[i]))&&['','on','off'].includes(p.forward)&&str(p.reason,1600)&&str(p.reflection,1600));
+ok(Number.isSafeInteger(p.rev)&&Number.isSafeInteger(p.serial)&&Array.isArray(p.passed)&&p.passed.length===4&&p.passed.every(x=>typeof x==='boolean'));
+for(const a of sites)ok(Number.isInteger(p[a].roll)&&p[a].roll>=0&&p[a].roll<=6);
+for(const a of biz){const b=p[a];ok(['name','role','lead','job','app','public'].every(x=>str(b[x]))&&index(b.profile,menu.length)&&index(b.activity,2)&&index(b.kit,kits.length))}
+ok(Array.isArray(p.zones)&&p.zones.length<=30&&new Set(p.zones.map(z=>z.id)).size===p.zones.length);
+for(const z of p.zones)ok(sites.includes(z.k)&&zoneValid(z)&&str(z.id)&&/^z\d+$/.test(z.id)&&str(z.name,36)&&str(z.why,420)&&['internal','dmz'].includes(z.kind));
+const t=view(p);
+for(const prop of ['rights','positions'])ok(p[prop]&&typeof p[prop]==='object'&&!Array.isArray(p[prop]));
+for(const [id,v] of Object.entries(p.positions))ok(Object.hasOwn(t.ds,id)&&str(v.z)&&Object.hasOwn(t.zs,v.z)&&t.ds[id].k===t.zs[v.z].k&&validHost(t.zs[v.z],v.host));
+for(const a of Object.values(p.rights))ok(['','none','read','write'].includes(a));
+ok(Array.isArray(p.rules)&&p.rules.length<=500);
+for(const r of p.rules)ok(str(r.src)&&str(r.dst)&&(r.src==='net'||Object.hasOwn(t.zs,r.src))&&(Object.hasOwn(t.zs,r.dst)||Object.hasOwn(t.ds,r.dst))&&str(r.why,380)&&r.why.trim()&&['allow','block'].includes(r.action));
+ok(Array.isArray(p.logs)&&p.logs.length<=120);
+for(const l of p.logs){
+ok(Number.isInteger(l.rev)&&Number.isInteger(l.n)&&['label','detail','pred','claim'].every(x=>str(l[x],3200))&&str(l.out.path,4800)&&str(l.out.why,2600)&&['',...Object.keys(accessLabel)].includes(l.out.access)&&['src','dst','who','f'].every(x=>str(l.t[x])));
+ok(['none','owner','astaff','alead','apay','bstaff','blead','bpay'].includes(l.t.who)&&['records','pay'].includes(l.t.f)&&[l.t.src,l.t.dst].every(i=>i==='net'||/^[hab][a-z]+_\d+$/.test(i)));
+if(current(p,t,l)&&l.match){
+ok((l.t.src==='net'||Object.hasOwn(t.ds,l.t.src))&&Object.hasOwn(t.ds,l.t.dst));
+const expected=t.trace(l.t);
+l.match=l.claim.trim()&&expected.yes===l.out.yes&&expected.access===l.out.access&&l.pred===(expected.yes?'Connect':'Stop')+(expected.access?' · '+accessLabel[expected.access]:'')?true:false
+}}
+sites.forEach((a,i)=>{if(p.passed[i]&&review(p,a,t).some(x=>!x.pass))p.passed[i]=false});
+if(p.passed[3]&&(!p.passed.slice(0,3).every(Boolean)||!p.reflection.trim()||globalCheck(p,t).length||missions(t).some(r=>!completed(p,t,r.t))))p.passed[3]=false;
+return p}
+function restore(raw){
+try{const p=verify(parse(raw));if(confirm('Replace your current browser draft? Save it first if you want to keep it.')){
+fresh(p);jump(p.passed.includes(false)?p.passed.indexOf(false):4)}}
+catch{toast('Cannot open this backup. Use a version 4 guided project.')}}
+let saved;try{saved=localStorage.getItem(key)}catch{}
+if(saved){
+try{const a=parse(saved);s=verify(a.s);num=Number.isInteger(a.num)&&a.num>=0&&a.num<5&&allowed(a.num)?a.num:0;tab=Number.isInteger(a.tab)&&a.tab>=0&&a.tab<=[3,4,4,2,0][num]?a.tab:0;show()}
+catch{try{localStorage.setItem(key+'-recovery',saved)}catch{}fresh(demo?demo():empty(),!!demo);toast('Previous draft could not open. Restore a backup if needed.')}}
+else fresh(demo?demo():empty(),!!demo);
+
+
+})();</script></body></html>
