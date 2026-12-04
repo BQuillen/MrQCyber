@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-labelledby="title desc">
+  <title id="title">A snowy evening at the North Pole</title>
+  <desc id="desc">Santa's cabin, the toy workshop, and North Pole headquarters glow warmly among evergreen trees and snowy hills.</desc>
+  <defs>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dcebe5"/><stop offset="1" stop-color="#eff6f1"/></linearGradient>
+    <linearGradient id="windows" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4d58c"/><stop offset="1" stop-color="#dba34e"/></linearGradient>
+    <g id="pine"><path d="M0 0 21 34h-9l17 26H15l21 32h-72l21-32h-14l17-26h-9z" fill="#21483b"/><path d="m0 0 13 21-13-5-13 5zm-13 37 13-4 13 4-7-11H-6zm-9 27 22-5 22 5-9-14h-26z" fill="#b7d0c4"/><path d="M-4 91h8v14h-8z" fill="#224339"/></g>
+    <g id="window"><rect width="21" height="28" rx="2" fill="url(#windows)"/><path d="M10.5 0v28M0 14h21" stroke="#315346" stroke-width="3"/></g>
+  </defs>
+  <g fill="#e7bc62" opacity=".8"><circle cx="76" cy="57" r="2"/><circle cx="291" cy="39" r="2"/><circle cx="421" cy="67" r="1.7"/><circle cx="687" cy="31" r="2"/><circle cx="935" cy="49" r="2"/><path d="m580 24 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="m166 26 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+  <path d="M0 184c82-40 125-41 219-12 86-30 156-42 254-12 114-28 174-19 265 8 120-37 179-22 262 3v69H0z" fill="#8fb2a5" opacity=".55"/>
+  <g opacity=".6"><use href="#pine" transform="translate(38 87) scale(.9)"/><use href="#pine" transform="translate(329 83) scale(.8)"/><use href="#pine" transform="translate(659 91) scale(.9)"/><use href="#pine" transform="translate(945 81) scale(.9)"/></g>
+  <!-- Santa's cabin. -->
+  <g>
+    <path d="M111 117h119v89H111z" fill="#5c4f3c"/>
+    <path d="M101 122 170 64l72 58z" fill="#173c34"/>
+    <path d="m101 122 69-58 72 58-21-2-51-41-47 39z" fill="#eef5ed"/>
+    <path d="M201 73h15v32h-15z" fill="#6d4a3b"/><path d="M199 72h19v7h-19z" fill="#e8efe5"/>
+    <path d="M208 63c-15-11 14-19 1-31" fill="none" stroke="#dcebe5" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <path d="M112 137h118m-118 16h118m-118 16h118m-118 16h118" stroke="#74644a" stroke-width="3"/>
+    <path d="M157 159q14-15 28 0v48h-28z" fill="#233e34"/>
+    <circle cx="178" cy="184" r="2" fill="#e7bc62"/>
+    <use href="#window" x="122" y="143"/><use href="#window" x="196" y="143"/>
+    <path d="M111 199h119v9H111z" fill="#dbe9df"/>
+    <circle cx="171" cy="151" r="8" fill="#436a45"/><circle cx="171" cy="151" r="4" fill="#5c4f3c"/><path d="m167 157 4-2 4 2-4 4z" fill="#b5283b"/>
+  </g>
+  <!-- The toy workshop, with two little sawtooth roofs. -->
+  <g>
+    <path d="M389 124h181v83H389z" fill="#254b3e"/>
+    <path d="m381 126 50-45 49 45 45-45 53 45z" fill="#17382f"/>
+    <path d="m381 126 50-45 49 45 45-45 53 45-20-2-33-28-33 29h-24l-37-29-32 28z" fill="#e5efe6"/>
+    <path d="M534 77h17v32h-17z" fill="#7e3c3c"/><path d="M531 76h22v7h-22z" fill="#ecf2e7"/>
+    <path d="M542 67c-13-10 9-18 0-26" fill="none" stroke="#dcebe5" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <use href="#window" x="402" y="146"/><use href="#window" x="436" y="146"/><use href="#window" x="498" y="146"/><use href="#window" x="532" y="146"/>
+    <rect x="464" y="164" width="27" height="43" rx="2" fill="#b5554b"/><path d="M477 166v39" stroke="#d58d6b" stroke-width="2"/>
+    <path d="M391 135h178" stroke="#759174" stroke-width="2"/>
+    <g fill="#e7bc62"><circle cx="400" cy="136" r="2.6"/><circle cx="421" cy="136" r="2.6"/><circle cx="442" cy="136" r="2.6"/><circle cx="463" cy="136" r="2.6"/><circle cx="484" cy="136" r="2.6"/><circle cx="505" cy="136" r="2.6"/><circle cx="526" cy="136" r="2.6"/><circle cx="547" cy="136" r="2.6"/><circle cx="568" cy="136" r="2.6"/></g>
+    <path d="M389 199h181v9H389z" fill="#dbe9df"/>
+  </g>
+  <!-- Headquarters, with clock tower and flag. -->
+  <g>
+    <path d="M730 126h145v81H730z" fill="#2a5146"/>
+    <path d="M762 89h75v118h-75z" fill="#365f4f"/>
+    <path d="m750 94 49-42 50 42z" fill="#173c33"/>
+    <path d="m750 94 49-42 50 42-17-1-33-27-32 26z" fill="#e9f1e7"/>
+    <path d="M724 126h156v8H724z" fill="#dcebe1"/>
+    <circle cx="799" cy="108" r="15" fill="#e5c87e"/><circle cx="799" cy="108" r="11" fill="#21463b"/><path d="M799 99v9l6 4" fill="none" stroke="#e5c87e" stroke-width="2" stroke-linecap="round"/>
+    <use href="#window" x="739" y="150"/><use href="#window" x="846" y="150"/>
+    <use href="#window" x="772" y="139"/><use href="#window" x="805" y="139"/>
+    <path d="M785 181a14 14 0 0 1 28 0v26h-28z" fill="#c08056"/><path d="M799 170v37" stroke="#e8bc75" stroke-width="2"/>
+    <path d="M799 53V20" stroke="#d5d9ba" stroke-width="2"/><path d="M800 21c13-7 17 4 29-1v17c-12 5-16-6-29 1z" fill="#b83b45"/>
+    <path d="M728 200h148v9H728z" fill="#dbe9df"/>
+  </g>
+  <!-- Foreground trees and a soft snowbank. -->
+  <use href="#pine" transform="translate(65 118) scale(.9)"/><use href="#pine" transform="translate(279 102) scale(1.1)"/><use href="#pine" transform="translate(613 116) scale(.95)"/><use href="#pine" transform="translate(911 110) scale(1)"/><use href="#pine" transform="translate(977 130) scale(.8)"/>
+  <path d="M0 204c89-14 129 15 219 8 115-19 170-5 258 3 110-17 188-12 281-1 111-21 177-10 242 1v25H0z" fill="url(#snow)"/>
+  <path d="M155 216c15 2 30 2 43-1m258 9c15-2 27-1 41 0m287-6c13-1 24-2 39 0" stroke="#b7cec2" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6"/>
+</svg>

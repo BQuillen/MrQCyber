@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="520" viewBox="0 0 480 520" role="img" aria-labelledby="title desc">
+  <title id="title">Santa Claus, your North Pole client</title>
+  <desc id="desc">A cheerful Santa in a cranberry coat and gold glasses holds a steaming mug of cocoa, surrounded by winter greenery and stars.</desc>
+  <defs>
+    <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ca4050"/><stop offset="1" stop-color="#961e35"/></linearGradient>
+    <linearGradient id="beard" x1="0" y1="0" x2="0.7" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#dcebe5"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0.7" y2="1"><stop stop-color="#f8c9aa"/><stop offset="1" stop-color="#e7a786"/></linearGradient>
+    <linearGradient id="mug" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#34665a"/><stop offset="1" stop-color="#173f36"/></linearGradient>
+  </defs>
+  <ellipse cx="240" cy="478" rx="146" ry="15" fill="#0c2825" opacity=".12"/>
+  <g fill="#e7bc62">
+    <path d="m90 88 4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/>
+    <path d="m385 176 3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+    <path d="m337 36 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+    <circle cx="57" cy="212" r="3"/><circle cx="402" cy="93" r="3"/><circle cx="360" cy="238" r="2"/>
+  </g>
+  <g stroke="#bfd6ca" stroke-width="2" stroke-linecap="round" opacity=".75">
+    <path d="M63 151h14m-7-7v14m310 222h12m-6-6v12M112 42h10m-5-5v10"/>
+  </g>
+  <!-- Boots and the roomy winter coat. -->
+  <path d="M167 428h65l-3 46c-3 15-33 17-64 12-16-3-23-9-17-18l20-18z" fill="#173732"/>
+  <path d="M248 428h65l-1 22 22 18c8 12-3 18-21 20-32 4-62-1-64-15z" fill="#173732"/>
+  <path d="M159 477c20 5 45 4 64 0m33 1c23 5 45 5 64 1" stroke="#426359" stroke-width="4" stroke-linecap="round"/>
+  <path d="M177 250c-41 10-62 47-66 93l-7 94c-2 20 44 37 136 37s140-16 138-37l-8-94c-4-46-26-83-67-93z" fill="url(#coat)"/>
+  <path d="M138 312c-15 36-17 68-18 113m225-108c14 34 16 67 18 105" fill="none" stroke="#e7656c" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+  <path d="M226 282h30v170h-30z" fill="#fff8e8"/>
+  <path d="M111 425c65 23 199 23 262 0l5 20c-2 20-47 34-138 34-90 0-136-15-137-34z" fill="url(#beard)"/>
+  <path d="M111 376c67 18 195 18 259 0l3 33c-66 18-200 18-266 0z" fill="#193c36"/>
+  <rect x="214" y="378" width="54" height="41" rx="7" fill="#e7bc62"/>
+  <rect x="224" y="387" width="34" height="22" rx="3" fill="#193c36"/>
+  <path d="M239 389v17h18" fill="none" stroke="#e7bc62" stroke-width="4"/>
+  <circle cx="241" cy="342" r="5" fill="#e1b45b"/>
+  <!-- Raised sleeve, sleeve trim, and a warm greeting. -->
+  <path d="M172 264c-28 1-40 13-53 28l-15-34-39 16c9 35 19 72 44 76 24 4 52-25 67-46z" fill="url(#coat)"/>
+  <path d="m61 260 43-19 13 28-44 19z" fill="url(#beard)"/>
+  <path d="M77 259c-8-5-16-18-16-27-11-17-7-26-1-25 5 0 10 13 13 16-5-17-8-37 0-39 8-2 10 20 14 29-3-17-1-33 7-32 8 1 3 22 6 35 4-12 9-20 15-16 7 4-4 19-5 30 9-5 18-7 21 0 2 7-11 14-19 21-10 11-21 15-35 8z" fill="#f1bc9b"/>
+  <path d="M81 233c9-3 20 1 24 9" fill="none" stroke="#d89377" stroke-width="3" stroke-linecap="round"/>
+  <!-- Shoulder and sleeve behind the cocoa. -->
+  <path d="M307 264c29 0 54 18 65 46l19 41c8 20-2 36-18 40-22 6-35-9-43-26l-22-35z" fill="url(#coat)"/>
+  <path d="m325 328 38-18 16 33-38 19z" fill="url(#beard)"/>
+  <!-- Hair and ears. -->
+  <path d="M141 151c-22 18-21 47-16 69-8 25 5 48 27 51l44-36 88 5 47 25c20-13 24-34 14-53 5-28-3-50-23-65z" fill="url(#beard)"/>
+  <ellipse cx="145" cy="194" rx="18" ry="25" fill="#edb08d"/>
+  <ellipse cx="322" cy="194" rx="18" ry="25" fill="#edb08d"/>
+  <path d="M145 158c2-57 171-57 177 0l-5 57c-5 42-41 66-81 65s-79-24-86-66z" fill="url(#skin)"/>
+  <!-- Hat, shaped as a soft curved stocking cap. -->
+  <path d="M135 141C145 87 199 51 250 50c51 0 73 27 78 69 0 13 8 24 20 30-28 13-53-5-63-30-37 11-100 23-150 22z" fill="url(#coat)"/>
+  <path d="M159 112c23-29 57-43 84-46" fill="none" stroke="#e9676c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M140 130c52-25 124-24 174-3 12 5 14 25 1 32-45-15-117-16-169 3-20 6-27-22-6-32z" fill="url(#beard)"/>
+  <path d="M146 140c49-16 110-17 158-1" fill="none" stroke="#fffdf7" stroke-width="8" stroke-linecap="round"/>
+  <path d="M331 136c12-12 34-4 34 12 11 17-7 36-23 30-18 5-31-14-23-27-2-7 4-14 12-15z" fill="url(#beard)"/>
+  <!-- Eyes, rosy cheeks, and tiny gold spectacles. -->
+  <path d="M167 177c9-6 21-6 29-1m72 0c10-6 22-5 30 1" fill="none" stroke="#fffdf5" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="182" cy="194" rx="5" ry="7" fill="#193b35"/>
+  <ellipse cx="283" cy="194" rx="5" ry="7" fill="#193b35"/>
+  <circle cx="180" cy="192" r="1.5" fill="#fff"/><circle cx="281" cy="192" r="1.5" fill="#fff"/>
+  <ellipse cx="170" cy="215" rx="18" ry="10" fill="#df7c76" opacity=".5"/>
+  <ellipse cx="297" cy="215" rx="18" ry="10" fill="#df7c76" opacity=".5"/>
+  <g fill="none" stroke="#ae7f35" stroke-width="2.5">
+    <ellipse cx="184" cy="202" rx="24" ry="16"/><ellipse cx="281" cy="202" rx="24" ry="16"/>
+    <path d="M208 202c15-6 34-6 49 0m-97-4-14-5m159 5 14-6"/>
+  </g>
+  <!-- Rounded beard, with hand-drawn curl lines. -->
+  <path d="M150 215c4 20 25 24 41 17 23-12 60-12 83 0 17 9 39 1 45-18 10 22 9 49-1 67-10 19-28 30-39 46-17 24-39 38-46 39-15-4-37-20-52-41-10-15-27-24-36-43-10-22-11-46 5-67z" fill="url(#beard)"/>
+  <path d="M213 235c7 17 32 18 42-1" fill="#a74648"/>
+  <path d="M221 237c8 3 17 3 25 0" stroke="#fff7e9" stroke-width="5" stroke-linecap="round"/>
+  <path d="M230 222c-14-15-36-9-45 1-10 10-20 13-31 10 5 22 43 28 69 9l11-11 11 11c26 19 63 13 69-9-12 3-22 0-32-10-10-11-33-15-47 1z" fill="#fffdf5"/>
+  <ellipse cx="233" cy="215" rx="15" ry="11" fill="#e6a17f"/>
+  <path d="M160 265c0 20 15 29 26 30m-5-26c1 24 15 42 26 44m78-46c-3 20-12 31-23 35m-32-41c-12 20-9 49 4 66m21-18c3 17-5 28-12 34" fill="none" stroke="#bfd5cb" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+  <!-- Cocoa cup and mitten. -->
+  <path d="M365 282h15c32 0 31 45 3 45h-15" fill="none" stroke="#1d4b40" stroke-width="12"/>
+  <path d="M306 272h66l-4 62c-2 19-55 19-58 0z" fill="url(#mug)"/>
+  <ellipse cx="339" cy="273" rx="33" ry="9" fill="#709489"/>
+  <ellipse cx="339" cy="274" rx="27" ry="5" fill="#633b2c"/>
+  <path d="m338 291 4 10 11 1-8 7 2 11-9-6-10 6 3-11-9-7 11-1z" fill="#e7bc62"/>
+  <path d="M326 327c12-9 19-7 20-1 0 4-4 7-8 9 10-3 15 0 13 6-2 10-18 17-30 17-8 0-16-10-16-18 0-12 14-23 21-21 6 2 4 5 0 8z" fill="#f2c2a1"/>
+  <g fill="none" stroke="#e7eee5" stroke-width="4" stroke-linecap="round" opacity=".85">
+    <path d="M326 257c-13-15 9-18-1-32"/><path d="M346 255c13-12-12-18-1-35"/>
+  </g>
+  <!-- Winter greenery frames the portrait. -->
+  <g fill="none" stroke="#365e48" stroke-width="4" stroke-linecap="round">
+    <path d="M88 469c-11-36-15-54-34-77m29 57-20-7m16-7 7-20m-13 5-20-7m12-5 6-20M382 472c16-35 24-50 48-69m-39 47 23-3m-17-11-2-20m10 5 20-1"/>
+  </g>
+  <g fill="#53775b">
+    <ellipse cx="60" cy="438" rx="15" ry="6" transform="rotate(28 60 438)"/><ellipse cx="84" cy="410" rx="6" ry="14" transform="rotate(22 84 410)"/>
+    <ellipse cx="52" cy="410" rx="14" ry="6" transform="rotate(35 52 410)"/><ellipse cx="68" cy="385" rx="6" ry="13"/>
+    <ellipse cx="416" cy="446" rx="15" ry="6" transform="rotate(-20 416 446)"/><ellipse cx="397" cy="410" rx="6" ry="14" transform="rotate(-20 397 410)"/>
+    <ellipse cx="426" cy="420" rx="15" ry="6" transform="rotate(-27 426 420)"/>
+  </g>
+  <g fill="#b5283b"><circle cx="83" cy="455" r="5"/><circle cx="91" cy="460" r="5"/><circle cx="390" cy="459" r="5"/><circle cx="383" cy="453" r="5"/></g>
+</svg>
