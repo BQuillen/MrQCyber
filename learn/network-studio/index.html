@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'"><title>Network Studio | Year 2 | MrQCyber</title><style>:root{--ink:#183331;--muted:#526764;--edge:#d5dfdb;--paper:#f8faf7;--white:#fff;--forest:#12433d;--accent:#c3e47b;--copper:#9d6745;--pass:#186449;--fail:#a13d2a;--sans:"DM Sans","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace;font:16px/1.5 var(--sans);color:var(--ink);background:var(--paper)}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'"><title>Network Studio | Year 2 | MrQCyber</title><style>:root{--ink:#183331;--muted:#526764;--edge:#d5dfdb;--paper:#f8faf7;--white:#fff;--forest:#12433d;--accent:#c3e47b;--copper:#9d6745;--pass:#186449;--fail:#a13d2a;--sans:"DM Sans","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace;font:16px/1.5 var(--sans);color:var(--ink);background:var(--paper)}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .local-maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:15px;margin:16px 0}.local-map{padding:11px;border:1px solid #d4ded6;background:#f6f8f3;border-radius:7px;overflow-wrap:anywhere}.local-map h3{margin:0 0 10px;font-size:17px}.local-gateway{font-weight:650;font-size:14px;display:flex;align-items:center;gap:6px}.local-gateway .icon{width:16px}.local-branches{margin-left:7px;padding-left:12px;border-left:2px solid #849c8c}.local-zone{position:relative;border:1px solid #cad5cb;border-left:3px solid #67846d;background:white;margin:8px 0;padding:7px;font-size:14px}.local-zone::before{content:"";position:absolute;width:13px;border-top:2px solid #849c8c;left:-16px;top:15px}.local-zone small{display:block;color:#4e6758;font-size:12px}.local-endpoint{margin-top:5px;padding-left:6px;border-left:1px solid #c9d8c9}.local-map .hint{margin:8px 0 0}
 .bluehead button.btn{background:#23473f;color:#f3f8e9}.bluehead button.btn:hover{background:#31594d}
@@ -26,7 +26,7 @@ body{overflow-wrap:anywhere}.rail{background:#10273c;color:white;overflow:auto}.
 @media print{.fullprint .panel{break-inside:auto;padding:10px}.fullprint .sheet-note,.fullprint .local-zone{break-inside:avoid}.fullprint .local-zone{font-size:10pt}.fullprint .sheet-note p{font-family:var(--mono)}}
 
 #zoneform [aria-invalid=true]{border:2px solid #a02136;background:#fffafa}#zoneform small.bad{font-size:14px;font-weight:550}#zoneform #preview{color:#145773}#zoneform #preview:empty,#zoneform #error:empty{display:none}
-</style></head><body><div id="studio"><h1>Network Studio</h1><p>If the activity does not open, check that JavaScript is enabled and reload the page.</p></div><dialog id="dialog" aria-label="Project tools"></dialog><div id="toast" role="status"></div><div id="print" class="fullprint briefsheet"></div><script>(() => {
+</style><link rel="stylesheet" href="operations.css?v=5.0.0"></head><body><div id="studio"><h1>Network Studio</h1><p>If the activity does not open, check that JavaScript is enabled and reload the page.</p></div><dialog id="dialog" aria-label="Project tools"></dialog><div id="toast" role="status"></div><div id="print" class="fullprint briefsheet"></div><script>(() => {
 'use strict';
 const $=q=>document.querySelector(q), root=$('#studio'), dialog=$('#dialog');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -59,7 +59,7 @@ const short=(v,n=24)=>v.length>n?v.slice(0,n-1)+'…':v;
 const heading=(name,sub='')=>'<div class="sectionhead"><div><h2>'+esc(name)+'</h2>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div></div>';
 const next=(i,title)=>'<div class="stagefoot">'+btn(title,'stage','', 'primary','data-to="'+i+'"')+'</div>';
 
-function modal(title,content,wide=false){dialog.className=wide?'large-dialog':'';dialog.innerHTML='<div class="modalpad"><div class="modalhead"><h2>'+esc(title)+'</h2>'+btn('Close','close','close')+'</div>'+content+'</div>';if(!dialog.open)dialog.showModal();}
+function modal(title,content,wide=false){delete dialog.dataset.review;dialog.className=wide?'large-dialog':'';dialog.innerHTML='<div class="modalpad"><div class="modalhead"><h2>'+esc(title)+'</h2>'+btn('Close','close','close')+'</div>'+content+'</div>';if(!dialog.open)dialog.showModal();}
 function close(){if(dialog.open)dialog.close();}
 
 function download(name,data,type){
@@ -182,7 +182,7 @@ const kits=[
 const rights={none:'No access',read:'View',write:'View and edit'};
 const folders={records:'Business Records',pay:'Payroll'};
 function empty(){const site=()=>({roll:0,profile:'',activity:'',kit:'',name:'',role:'',lead:'',job:'',app:'',public:''});
-return {v:4,h:{owner:'',smart:'',job:'',roll:0},a:site(),b:site(),zones:[],positions:{},rules:[],rights:{},
+return {v:5,student:{name:'',className:''},day:{runs:{},notes:{a:'',b:''}},h:{owner:'',smart:'',job:'',roll:0},a:site(),b:site(),zones:[],positions:{},rules:[],rights:{},
 forward:'',reason:'',reflection:'',logs:[],passed:[false,false,false,false],rev:1,serial:0}}
 const prefix=k=>10*(sites.indexOf(k)+1),pool=z=>'192.168.'+z.n+'.',range=z=>pool(z)+z.first+' – '+pool(z)+z.last;
 function view(s){
@@ -227,6 +227,7 @@ const permission=(k,a,f)=>a==='none'?'none':s.rights[[k,a,f].join('|')]||'unknow
 function trace({src,dst,who='none',f='pay',mfa=false}){
 const x=zone(src),y=zone(dst);
 if(!ds[dst]||!y||src===dst||src!=='net'&&(!x||!ds[src]))return {error:'Choose two different endpoints. Assign an IP and group to each device first.'};
+for(const id of [src,dst].filter(id=>id!=='net')){const z=zone(id);if(!validHost(z,pos(id).host)||ds[id].k!==z.k||devices(ds[id].k).some(other=>other!==id&&ip(other)===ip(id)))return {error:'Resolve invalid or duplicate IP addresses before testing this request.'}}
 let path=[title(src)+(x?' ('+ip(src)+')':'')];
 const end=(yes,why)=>{
 if(yes)path.push(title(dst)+' ('+ip(dst)+')');
@@ -281,15 +282,13 @@ const validHost=(z,v)=>Number.isInteger(v)&&v>=z.first&&v<=z.last;
 function missions(V){
 const list=[];
 function add(name,src,dst,who=V.ds[src]?.actor||'none',f='pay',mfa=false){list.push({name,t:{src,dst,who,f,mfa}})}
-add('A public visit','net','aweb_1');
-add('Business 1 · '+V.spec('a').role+' at work','astaff_1','aapp_1');
-add('Business 2 · '+V.spec('b').kit[0]+' in use','bgear_1',V.deviceKit('b'));
-add('Owner working from home','hwork_1','bfile_1','owner','records',true);
+add('Unattended PC · '+V.spec('a').job,'astaff_1','aapp_1');
 add('Payroll clerk on the payroll PC','apay_1','afile_1');
-add(V.spec('a').lead+' on the same PC','apay_1','afile_1','alead');
+add(V.spec('a').lead+' on the same payroll PC','apay_1','afile_1','alead');
 add('Unattended PC · local payroll','astaff_1','afile_1');
 add('Unattended PC · other business','astaff_1','bfile_1','astaff','records');
 return list}
+
 function globalCheck(s,V){
 const errors=[];
 if(!s.forward||!s.reason.trim())errors.push('Choose whether businesses can contact each other through home and explain why.');
@@ -313,6 +312,92 @@ return !ret.error&&['yes','why','path','access'].every(prop=>l.out[prop]===ret[p
 const completed=(s,V,t)=>s.logs.some(l=>current(s,V,l)&&l.match&&signature(l.t)===signature(t));
 
 
+// A workday checks the selected jobs, every relevant device, and the boundaries.
+// Receipts are evidence of a run; every verdict is recalculated from the design.
+function operationSignature(p,site){
+const config={h:p.h,a:p.a,b:p.b,zones:p.zones,positions:p.positions,rules:p.rules,rights:p.rights,forward:p.forward};
+function stable(v){return Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v}
+const text=JSON.stringify(stable(config));let a=2166136261,b=5381;
+for(let i=0;i<text.length;i++){a=Math.imul(a^text.charCodeAt(i),16777619)>>>0;b=(Math.imul(b,33)^text.charCodeAt(i))>>>0}
+return 'workday-1:'+text.length+':'+a.toString(16)+':'+b.toString(16)
+}
+function shiftTasks(p,site,V=view(p)){
+if(!biz.includes(site)||!V.ready(site))return [];
+const a=V.spec(site),name=V.site(site),all=V.devices(site),file=site+'file_1',app=site+'app_1',web=site+'web_1',pay=site+'pay_1',kit=V.deviceKit(site);
+const group=t=>all.filter(id=>V.ds[id].t===t||(t==='staff'&&V.ds[id].t==='mobile'));
+const tasks=[];
+function task(key,phase,title,description,goal,hints){const t={id:site+'-'+key,site,phase,title,description,goal,hints,checks:[]};tasks.push(t);return t}
+function probe(task,id,label,src,dst,network,who=V.ds[src]?.actor||'none',f='records',access,mfa=false){task.checks.push({id,label,t:{src,dst,who,f,mfa},network,...access?{access}:{}})}
+function right(task,actor,folder,allowed,label){task.checks.push({id:'right-'+actor+'-'+folder,label,right:{site,actor,folder,allowed}})}
+let t=task('public','Before opening','Open the public front door','Visitors check '+a.pub+' before contacting '+name+'. Publish the page without exposing private workstations or servers.','The website is reachable; private devices stay behind the boundary.',[
+'Compare the public website’s group with the private services. A public page belongs in a DMZ.',
+'Use Access to allow Internet to this web server. A whole-group allow can expose everything in that group.',
+'Keep Internet and the web server from starting connections to any private device. Same-group traffic bypasses routed rules, so placement matters.']);
+probe(t,'public-visit','A visitor opens '+a.pub,'net',web,true);
+for(const id of all.filter(id=>id!==web)){probe(t,'internet-'+id,'Internet cannot reach '+V.short(id),'net',id,false);probe(t,'website-'+id,'The public page cannot reach '+V.short(id),web,id,false)}
+t=task('team','During the shift',a.role+' starts the shift',a.job+' Every staff PC and laptop needs the '+a.app+' service, and the '+a.lead+' needs to supervise it.','Every team and supervisor computer has a working route to the selected private app.',[
+'Identify the source device and the private app named in your business selection.',
+'Check every staff group, including laptops. One working desktop does not prove every worker can connect.',
+'Place the private app internally. Add only the source-group-to-app connections the job needs. This check verifies the network path; it does not execute an app transaction.']);
+for(const id of [...group('staff'),...group('lead')])probe(t,'work-'+id,V.short(id)+' reaches '+a.app,id,app,true);
+t=task('equipment','During the shift','Put '+a.kit[0].toLowerCase()+' to work',a.kit[2]+' Check all '+group('gear').length+' equipment devices and the supervisor’s path.','The equipment service works, and equipment cannot reach files or the payroll PC.',[
+'Look at the selected equipment’s job and find the service that receives or supplies its data.',
+'Allow each equipment group and the supervisor to reach '+V.short(kit)+'. Work tablets use the main work app.',
+'Keep equipment apart from the file server and payroll PC. Do not solve the task by granting access to an entire private-server group.']);
+for(const id of group('gear')){probe(t,'gear-'+id,V.short(id)+' uses '+V.short(kit),id,kit,true);probe(t,'gear-file-'+id,V.short(id)+' cannot reach files',id,file,false);probe(t,'gear-pay-'+id,V.short(id)+' cannot reach the payroll PC',id,pay,false)}
+for(const id of group('lead'))probe(t,'lead-gear-'+id,a.lead+' reaches the equipment service',id,kit,true);
+t=task('records','During the shift','Check the Business Records handoff','Choose which '+name+' roles need to view or edit Business Records. Every account you authorize must be able to reach those records from its usual computer.','Explicit folder rights match your chosen access policy; authorized staff have working paths.',[
+'A network connection and a folder permission are separate checks. Decide what each role actually needs.',
+'Use Access → File server to choose each local role’s Business Records rights. The owner needs at least View.',
+'For each role given View or View and edit, allow its normal computers to reach this site’s file server. Roles with No access must not receive file permission merely because a path exists.']);
+for(const actor of V.roles(site)){
+const chosen=V.permission(site,actor,'records');right(t,actor,'records',actor==='owner'?['read','write']:['none','read','write'],V.actor(actor)+' has an explicit Business Records decision');
+if(actor==='owner')continue;
+const ids=actor===site+'staff'?group('staff'):group(actor.slice(1));
+for(const id of ids)probe(t,'records-'+id,V.short(id)+' uses its assigned records rights',id,file,chosen==='none'?null:true,actor,'records',chosen==='none'?['none','skip']:['read','write']);
+}
+t=task('payroll','End of the shift','Prepare payroll without sharing pay','The payroll clerk corrects pay at '+name+'. Then the '+a.lead+' uses the same PC. The computer can still connect, but the account must not gain payroll permission.','The payroll clerk can view and edit; every other local account has No access.',[
+'First check the payroll PC’s path to the file server. Then inspect the Payroll column for each account.',
+'The clerk needs View and edit. Keep the owner, ordinary staff and supervisor at No access for Payroll.',
+'A supervisor on the payroll PC must still have No access even though the network path works. Folder rights follow the signed-in account, not the device.']);
+for(const actor of V.roles(site))right(t,actor,'pay',actor===site+'pay'?['write']:['none'],V.actor(actor)+' has the correct Payroll permission');
+probe(t,'clerk-pay','Payroll clerk has permission to edit this shift’s pay',pay,file,true,site+'pay','pay',['write']);
+probe(t,'lead-pay','Supervisor on the same PC cannot open Payroll',pay,file,true,site+'lead','pay',['none']);
+t=task('remote','Owner’s check-in','Review '+name+' from home','The owner reviews Business Records using the home work laptop and MFA. Other household devices must not inherit that business access.','The owner’s authorized remote work succeeds, while missing MFA and household requests fail.',[
+'Finish Home links after both sites are ready. The owner needs the file server at each business.',
+'Allow the home work-laptop group to this file server and give the owner at least View for Business Records.',
+'The simulated VPN requires the work laptop plus MFA. Do not place household devices with the work laptop. Home forwarding between businesses is a separate choice.']);
+probe(t,'owner-mfa','Owner with MFA reviews Business Records','hwork_1',file,true,'owner','records',['read','write'],true);
+probe(t,'owner-no-mfa','Owner without MFA is stopped','hwork_1',file,false,'owner','records',undefined,false);
+for(const id of V.devices('h').filter(id=>id!=='hwork_1'))probe(t,'household-'+id,V.short(id)+' cannot start business access',id,file,false);
+return tasks
+}
+function inspectTask(p,V,task){
+const checks=task.checks.map(c=>{
+if(c.right){const r=c.right,actual=V.permission(r.site,r.actor,r.folder),pass=r.allowed.includes(actual);return {id:c.id,label:c.label,pass,expect:r.allowed.map(x=>rights[x]||x).join(' or '),out:{access:actual},reason:V.actor(r.actor)+' · '+folders[r.folder]+' · '+(rights[actual]||'Unspecified')}}
+const out=V.trace(c.t),networkOK=c.network===null||out.yes===c.network,accessOK=!c.access||c.access.includes(out.access),pass=!out.error&&networkOK&&accessOK;
+const expect=(c.network===null?'Path may connect or stop':c.network?'Connect':'Stop')+(c.access?' · '+c.access.map(x=>rights[x]||({skip:'No connection',unknown:'Unspecified'}[x])||x).join(' or '):'');
+return {id:c.id,label:c.label,t:c.t,pass,out,expect,reason:out.error||out.why,path:out.path||''}
+});return {pass:checks.length>0&&checks.every(c=>c.pass),checks,count:checks.length}
+}
+function taskEvidence(p,V,task){
+const inspection=inspectTask(p,V,task),receipt=p.day?.runs?.[task.id],current=!!receipt&&receipt.signature===operationSignature(p,task.site),pass=current&&inspection.pass;
+return {status:!receipt?'not-run':!current?'stale':inspection.pass?'passed':'needs-fix',current,pass,inspection}
+}
+function operationalIssues(p,V=view(p)){
+const problems=[];
+for(const site of biz){if(!V.ready(site)){problems.push('Choose the business activity and equipment for '+V.site(site)+'.');continue}
+for(const task of shiftTasks(p,site,V)){const evidence=taskEvidence(p,V,task);if(!evidence.pass)problems.push(V.site(site)+' · '+task.title+' · '+(!evidence.inspection.pass?'repair the failing checks':evidence.status==='stale'?'rerun after design changes':'run this task'))}
+if((p.day?.notes?.[site]||'').trim().length<20)problems.push('Explain the workday checks at '+V.site(site)+' in at least one short sentence (20 characters).')}
+return problems
+}
+function reassess(p){
+const t=view(p);sites.forEach((site,i)=>{if(p.passed[i]&&review(p,site,t).some(c=>!c.pass))p.passed[i]=false});
+if(p.passed[3]&&(!p.passed.slice(0,3).every(Boolean)||!p.student?.name?.trim()||!p.reflection.trim()||globalCheck(p,t).length||operationalIssues(p,t).length||missions(t).some(m=>!completed(p,t,m.t))))p.passed[3]=false;
+return p
+}
+
+
 const demo=null;
 const e=esc,B=btn,key='ns4-'+(demo?'preview':'student'),button=(name,act,id='',style='',ic='')=>B(name,act,ic,style,'data-id="'+e(id)+'"');
 const each=(ls,fn)=>ls.map(fn).join(''),val=id=>$('#'+id).value,box=(label,control)=>'<label class="field">'+e(label)+control+'</label>';
@@ -321,8 +406,8 @@ const note=(label,id,v)=>box(label,`<textarea data-bind="${id}" maxlength="1400"
 const pick=(label,id,list,v,ph='')=>box(label,`<select id="${id}">${ph?opt('',ph,v):''}${each(list,([key,label])=>opt(key,label,v))}</select>`);
 const options=xs=>xs.map((v,i)=>[String(i),v]),head=(title,sub)=>`<header class="pagehead"><h1>${e(title)}</h1><p>${e(sub)}</p></header>`;
 let s,V,num=0,tab=0,k='h',selected=[],toastTimer,trial=null,lastResult,teacherPeek=false;
-const steps=['Home','Business 1','Business 2','Connect & test','Canva handoff'],icons=['home','biz','biz','trace','brief'];
-const allowed=n=>s.passed.slice(0,n).every(Boolean),checkTab=()=>k==='h'?3:4;
+const steps=['Home','Business 1','Business 2','Run the workday','Canva handoff'],icons=['home','biz','biz','trace','brief'];
+const allowed=n=>(n<4&&sites.every(a=>view(s).ready(a)))||s.passed.slice(0,n).every(Boolean),checkTab=()=>k==='h'?3:4;
 function save(){
 let status='Saved on this browser';
 try{localStorage.setItem(key,JSON.stringify({s,num,tab}))}catch{status='Storage unavailable · use Backup'}
@@ -335,12 +420,12 @@ function rail(){
 $('#steps').innerHTML=each(steps,(label,i)=>`<button data-act="jump" data-id="${i}" class="navbtn ${i===num?'current':''}" ${!allowed(i)?'disabled':''}>${icon(icons[i])}<span>${label}</span><small>${allowed(i)&&s.passed[i]?'✓':!allowed(i)?'🔒':''}</small></button>`)}
 function show(top=false){
 k=sites[num];V=view(s);
-root.innerHTML=`<div class="shell"><aside class="rail"><div class="brand"><span class="brandmark">${icon('logo')}</span>Network<br>Studio</div><div><div class="railcap">Guided build · 04</div><nav id="steps"></nav></div><div class="railfoot"><p class="hint">${demo?'Teacher preview':'Year 2 · Student'}<br>1 home · 2 businesses</p>${B('Project guide','guide','help')}</div></aside>
-<div class="work"><header class="topbar"><b>${demo?'Teacher preview':'Year 2'} &nbsp; / &nbsp; ${steps[num]}</b><div class="actions"><span class="hint" id="status"></span>${B('Backup','files','disk')}${B('Map','map','place')}${B('Help','guide','help','mobnav')}</div></header>
+root.innerHTML=`<div class="shell"><aside class="rail"><div class="brand"><span class="brandmark">${icon('logo')}</span>Network<br>Studio</div><div><div class="railcap">Guided build · 05</div><nav id="steps"></nav></div><div class="railfoot"><p class="hint">${demo?'Teacher preview':'Year 2 · Student'}<br>1 home · 2 businesses</p>${B('Project guide','guide','help')}</div></aside>
+<div class="work"><header class="topbar"><b>${demo?'Teacher preview':'Year 2'} &nbsp; / &nbsp; ${steps[num]}</b><div class="actions"><span class="hint" id="status"></span>${B('Backup','files','disk')}${B('Review student file','teacher-review','check')}${B('Map','map','place')}${B('Help','guide','help','mobnav')}</div></header>
 <main class="main">${num<3?sitePage():num===3?hub():handoff()}</main></div></div>`;rail();save();if(top){window.scrollTo(0,0);$('.current')?.scrollIntoView({inline:'nearest',block:'nearest'})}}
 function jump(n,t=0){if(!allowed(n))return;num=n;tab=t;selected=[];show(true)}
 function subnav(names){return '<div class="subnav">'+each(names,(n,i)=>button((i+1)+'  '+n,'tab',i,tab===i?'active':''))+'</div>'}
-const nextTab=label=>'<div class="stagefoot">'+button(label+' →','tab',tab+1,'primary')+'</div>';
+const nextTab=label=>'<div class="stagefoot">'+button(label,'tab',tab+1,'primary')+'</div>';
 function sitePage(){
 const home=k==='h';
 const names=['Inventory','Subnets','Place devices',...home?[]:['Access'],'Check'];
@@ -363,7 +448,7 @@ ${pick('Which business is closest to yours?','profile',options(menu.map(p=>p[0])
 ${a.profile!==''?pick('What does your team do?','activity',options(t.slice(3).map(j=>j[0]+' · '+j[2])),a.activity,'Choose a job'):''}
 ${a.activity!==''?pick('Which equipment fits this site?','kit',options(kits.map(g=>r.count+' × '+g[0])),a.kit,'Choose equipment'):''}
 ${V.ready(k)?`<div class="call"><strong>Opening shift</strong><p id="story">${e(story(k))}</p></div><details ${+a.profile===menu.length-1?'open':''}><summary>Make it yours · edit jobs and labels (optional)</summary><p class="hint">Keep one team, a supervisor and a payroll clerk. Blank fields use the starting labels.</p><div class="two gap">${each([['role','Team job title',t[3+(+a.activity)][0]],['lead','Supervisor title',t[1]],['job','What the team does',t[3+(+a.activity)][2]],['app','Private work app',t[3+(+a.activity)][1]],['public','What the public page shows',t[2]]],([key,n,v])=>txt(n,k+'.'+key,a[key],v,key==='job'?180:60))}</div></details>`:''}</section>`}
-return html+(V.ready(k)?'<div id="data">'+inventory()+'</div>'+requirements()+nextTab('Plan subnets'):'')}
+return html+(V.ready(k)?'<div id="data">'+inventory()+'</div>'+requirements()+(k==='h'?'':shiftPreview(k))+nextTab('Plan subnets'):'')}
 function story(k){const a=V.spec(k);return a.role+' uses '+a.app+'. '+a.job+' '+a.kit[2]+' The public page shows '+a.pub+'.'}
 function requirements(){return `<details class="gap" ${tab===0?'open':''}><summary>Client requirements · what will be checked?</summary>${each(review(s,k,V),t=>'<p class="gap">'+e(t.text)+'</p>')}</details>`}
 function inventory(){return `<section class="panel"><h2>${V.devices(k).length} devices to address</h2><p class="hint gap">${k==='h'?'The home gateway is already installed.':'One person uses each PC or laptop. A service is something a device can use, such as a calendar. Here, each service lives on its own server. The switch, firewall and Wi-Fi access point are already installed.'}</p>
@@ -490,24 +575,66 @@ ${each(checks,t=>'<div class="row"><div><b class="'+(t.pass?'ok':'bad')+'">'+(t.
 
 const accessLabel={...rights,skip:'No connection · folder check skipped',unknown:'Unspecified'};
 function incident(){return 'At '+V.site('a')+', the '+V.spec('a').role+' steps away with the PC still signed in. A visitor sits down. Could they use that connection to reach '+V.spec('a').app+', change anyone’s pay here or read Business Records at '+V.site('b')+'?'}
+let daySite='a';
+const taskStatus={passed:'Passed · current design','not-run':'Not run',stale:'Rerun after edits','needs-fix':'Needs repair'};
+function shiftPreview(site){
+return `<section class="shift-banner"><span class="shift-phase">Your future workday</span><h2>Build it. Then put it to work.</h2><p>Your choices create these six jobs for ${e(V.site(site))}. Plan for them now; Run the workday opens once you have chosen all three inventories.</p><ol>${each(shiftTasks(s,site,V),t=>`<li><b>${e(t.title)}</b> · ${e(t.goal)}</li>`)}</ol><p class="shift-subtle">All relevant devices will be checked. A secure block can be a successful result.</p></section>`
+}
+function shiftNote(site){return `<div class="shift-comment"><label>Explain this business’s workday<textarea data-day-note="${site}" maxlength="1600" placeholder="Name a task, explain a repair or why it already worked, and describe one allowed path and one protected boundary.">${e(s.day.notes[site])}</textarea></label><p class="shift-subtle">One short paragraph for ${e(V.site(site))}. Your teacher will review the reasoning.</p></div>`}
+function workday(){
+const all=biz.flatMap(a=>shiftTasks(s,a,V)),count=all.filter(t=>taskEvidence(s,V,t).pass).length;
+return `<section class="shift-banner"><span class="shift-phase">Opening time</span><h2>Can your businesses run a smooth day?</h2><p>Run each job, inspect the results, and repair the design when needed. You can return here while a site needs repairs. These tasks test the network paths and folder rights that support your chosen work.</p><div class="shift-summary"><span class="shift-count"><b>${count} / 12</b> current tasks passed</span><span class="shift-count">6 jobs per business</span></div><p class="shift-subtle gap">After any configuration edit, rerun the tasks. Your student identifier, class, workday explanations, and incident response do not invalidate results.</p></section>
+<div class="sitepills">${each(biz,a=>button(V.site(a),'shift-site',a,a===daySite?'selected':''))}</div><h2>${e(V.site(daySite))} · today’s checklist</h2>
+<div class="shift-grid">${each(shiftTasks(s,daySite,V),(t,i)=>{
+const r=taskEvidence(s,V,t);return `<article class="shift-card ${r.pass?'passed':r.status==='stale'?'stale':'ready'}"><div class="panelhead"><span class="shift-phase">${i+1} · ${e(t.phase)}</span><span class="shift-state ${r.pass?'ok':r.status==='needs-fix'?'bad':'pending'}">${taskStatus[r.status]}</span></div><h3>${e(t.title)}</h3><p>${e(t.description)}</p><div class="shift-workload">${e(t.goal)}</div><div class="actions">${button(r.status==='not-run'?'Run task':'Run again','shift-run',t.id,'primary','trace')}${button('Guidance & results','shift-details',t.id)}</div></article>`})}</div>
+<section class="panel">${shiftNote(daySite)}</section>${nextTab('Investigate the unattended PC')}`
+}
+function shiftFlow(check){
+if(!check?.t)return '';
+const out=check.out,style=out.error?'blocked':out.yes?'allowed':'blocked',state=out.error?'Cannot test':out.yes?'Connected':'Blocked';
+const hop=(text,extra='')=>`<span class="shift-hop ${extra}">${e(text)}</span>`,link=`<span class="shift-link ${style}" aria-hidden="true"><i class="shift-packet"></i></span>`;
+return `<p class="gap"><b>Request spotlight</b> · ${e(check.label)}</p><div class="shift-flow" aria-label="${e(state+' request from '+(check.t.src==='net'?'Internet visitor':V.short(check.t.src))+' to '+V.short(check.t.dst))}">${hop((check.t.src==='net'?'Internet visitor':V.short(check.t.src)))}${link}${hop(state,style)}${out.yes?link: '<span class="shift-link" aria-hidden="true"></span>'}${hop(V.short(check.t.dst))}</div><p class="shift-subtle">Green means connected; red means stopped. Compare that outcome with the expected result. A required block passes the task.</p>${check.path?'<p class="route">'+e(check.path)+'</p>':''}`
+}
+function shiftDetails(id,record=false){
+const task=biz.flatMap(a=>shiftTasks(s,a,V)).find(t=>t.id===id);if(!task)return;
+if(record){s.day.runs[id]={signature:operationSignature(s,task.site),at:new Date().toISOString()};reassess(s);show()}
+const r=taskEvidence(s,V,task),fails=r.inspection.checks.filter(c=>!c.pass),passes=r.inspection.checks.filter(c=>c.pass),hasRun=!!s.day.runs[id];
+const row=c=>`<div class="shift-check-row"><b class="${c.pass?'ok':'bad'}">${c.pass?'✓':'!'}</b><b>${e(c.label)}</b><span class="shift-state ${c.pass?'ok':'bad'}">${c.pass?'Pass':'Needs repair'}</span><p>Expected: ${e(c.expect)}. Observed: ${e(c.out.error?'Cannot test':typeof c.out.yes==='boolean'?(c.out.yes?'Connected':'Blocked')+(c.out.access?' · '+(accessLabel[c.out.access]||'Unspecified'):''):accessLabel[c.out.access]||'Unspecified')}.</p><p>${e(c.reason)}</p>${c.path?'<p>'+e(c.path)+'</p>':''}</div>`;
+modal(task.title,`<div class="stack"><p>${e(task.description)}</p><div class="call"><b>${taskStatus[r.status]}</b><p>${hasRun?r.inspection.count+' device and permission checks · '+passes.length+' pass · '+fails.length+' need repair.':'Run this task to record results for your teacher.'}</p></div>
+${hasRun?shiftFlow(fails.find(c=>c.t)||passes.find(c=>c.t)):''}
+${hasRun&&fails.length?'<section class="shift-result bad"><h3>Repair these checks</h3>'+each(fails,row)+'</section>':''}
+${hasRun&&passes.length?'<details class="shift-result ok"><summary>'+passes.length+' passing checks</summary>'+each(passes,row)+'</details>':''}
+${r.status==='stale'?'<p class="teacher-note">The details above are recalculated from your current design. Run again to replace the earlier evidence.</p>':''}
+<section><h3>Need a nudge?</h3>${each(task.hints,(hint,i)=>`<details class="shift-help"><summary>Hint ${i+1}${i===0?' · Think about the job':i===1?' · Find the control':' · Check the boundary'}</summary><p>${e(hint)}</p></details>`)}</section>
+<div class="actions">${button('Run task','shift-run',id,'primary','trace')}${button('Edit placement','shift-edit',task.site+'|2')}${button('Edit access','shift-edit',task.site+'|3')}${button('Home links','shift-edit','links')}${B('Done','close','check')}</div></div>`,true)
+}
+function workdaySummary(){return each(biz,site=>`<section class="panel"><h2>${e(V.site(site))} · workday evidence</h2>${each(shiftTasks(s,site,V),t=>{const r=taskEvidence(s,V,t);return '<p class="gap"><b>'+e(t.title)+'</b> · '+taskStatus[r.status]+'</p>'})}<h3 class="gap">Workday explanation</h3><p style="white-space:pre-wrap">${e(s.day.notes[site]||'No explanation yet.')}</p></section>`)}
+
 function hub(){
 const errs=globalCheck(s,V),requests=missions(V),done=requests.filter(r=>completed(s,V,r.t)).length;
-const intro=head('Connect the three sites','Both businesses link to the home gateway. Set the rules, then test the entire design.')+subnav(['Home links','Predict & test','Final check']);
+const intro=head('Connect it. Run the workday.','Prove the selected jobs can work, check the boundaries, then prepare your Canva map.')+subnav(['Home links','Run the workday','Incident investigation','Final check']);
 if(tab===0)return intro+`<section class="panel stack"><h2>Home is the hub</h2><p>Each business has a private link (VPN) to home. Only the owner’s work laptop with a second sign-in check (MFA) can start remote work from home. Businesses cannot start requests to home devices.</p><div class="call"><b>Required job</b><p>The owner must be able to review Business Records at both businesses. Use connection rules and the folder settings you chose.</p></div>
-${pick('Should the home gateway pass requests from one business to the other?','forward',[['on','Yes, when a rule allows it'],['off','No, keep the two businesses separate']],s.forward,'Decide') }
+${pick('Should the home gateway pass requests from one business to the other?','forward',[['on','Yes, when a rule allows it'],['off','No, keep the two businesses separate']],s.forward,'Decide')}
 ${note('What work needs this connection, or why keep the businesses separate?','reason',s.reason)}</section>
-${rulesPanel('x')}<details class="gap"><summary>Folder access for staff from the other business</summary><p>If you allow either team to reach the other file server, set these rights for that server. Payroll stays private to each business.</p>${each(biz,a=>matrix(a,true,true))}</details><div class="actions gap">${B('Check links','linkcheck','check')}${B('Try any connection','localTest','trace')}</div>${nextTab('Predict & test')}`;
-const summary=`<div class="call gap"><b>${done} / ${requests.length} predictions matched</b><p>Predict each request correctly on the current design. Retry as often as you like. After edits, only tests with the same path, decision and folder outcome still count.</p></div>`;
-if(tab===1)return intro+summary+`${errs.length?'<p class="bad gap">Your home links need a check before final approval. '+B('See checks','linkcheck')+'</p>':''}
-<section class="panel"><div class="panelhead"><h2>Test requests</h2>${B('Try any connection','localTest','trace')}</div>
-${each(requests,(r,i)=>(i===6?'<h3 class="gap">The unattended computer</h3><p class="gap">'+e(incident())+'</p>':'')+`<div class="row"><div><b>${completed(s,V,r.t)?'✓ ':i+1+'. '}${e(r.name)}</b><p class="hint">${e(V.title(r.t.src)+' → '+V.title(r.t.dst))}</p></div>${button('Predict','mission',i,'','trace')}</div>`)}</section>
+${rulesPanel('x')}<details class="gap"><summary>Folder access for staff from the other business</summary><p>If you allow either team to reach the other file server, set these rights for that server. Payroll stays private to each business.</p>${each(biz,a=>matrix(a,true,true))}</details><div class="actions gap">${B('Check links','linkcheck','check')}${B('Try any connection','localTest','trace')}</div>${nextTab('Run the workday')}`;
+if(tab===1)return intro+workday();
+const summary=`<div class="call gap"><b>${done} / ${requests.length} predictions matched</b><p>Predict each request on the current design. Retry as often as you like. After edits, only tests with the same path, decision and folder outcome still count.</p></div>`;
+if(tab===2)return intro+summary+`${errs.length?'<p class="bad gap">Your home links need a check before final approval. '+B('See checks','linkcheck')+'</p>':''}
+<section class="panel"><div class="panelhead"><h2>The unattended computer</h2>${B('Try any connection','localTest','trace')}</div><p>${e(incident())}</p>
+${each(requests,(r,i)=>`<div class="row"><div><b>${completed(s,V,r.t)?'✓ ':i+1+'. '}${e(r.name)}</b><p class="hint">${e(V.title(r.t.src)+' → '+V.title(r.t.dst))}</p></div>${button('Predict','mission',i,'','trace')}</div>`)}</section>
 ${history()}${nextTab('Final check')}`;
-return intro+summary+`<section class="panel stack"><h2>Explain the unattended PC</h2><p>${e(incident())}</p>
+const tasks=biz.flatMap(a=>shiftTasks(s,a,V)),taskCount=tasks.filter(t=>taskEvidence(s,V,t).pass).length;
+return intro+`<div class="shift-summary"><span class="shift-count"><b>${taskCount} / 12</b> workday tasks passed</span><span class="shift-count"><b>${done} / 5</b> predictions matched</span></div>
+<section class="panel stack"><h2>Identify your submission</h2><div class="two">${txt('Student name or assigned identifier','student.name',s.student.name,'Use the name your teacher expects.',100)}${txt('Class / period (optional)','student.className',s.student.className,'Class or period',80)}</div><p class="hint">This information stays in your browser draft and the project file you save.</p></section>
+<section class="panel stack"><h2>Explain the unattended PC</h2><p>${e(incident())}</p>
 ${note('Cite two test numbers. Where does access stop, and why? Suggest one change that still lets the worker finish the job.','reflection',s.reflection)}
-<p class="hint">Being able to connect does not prove someone read a file, changed data or spread an infection.</p></section>${history()}<section class="panel stack"><h2>Ready for Canva?</h2><p>The check covers site requirements, home links, eight predictions and a written response. Your teacher reviews your explanations and creative choices.</p><div class="actions">${B('Check & unlock Canva','approve','check','primary')}</div></section>`}
+<p class="hint">Being able to connect does not prove someone read a file, changed data or spread an infection.</p></section>
+${history()}<section class="panel stack"><h2>Ready for Canva?</h2><p>Pass the site and home-link checks, run all 12 workday tasks, explain each business’s results, match five incident predictions, and write your incident response. Then save your project file for your teacher before creating the Canva map.</p><div class="actions">${button('Review workday & explanations','tab',1)}${B('Check & unlock Canva','approve','check','primary')}</div></section>`
+}
+
 function errorsList(errors){return errors.length?'<ul>'+each(errors,t=>'<li>'+e(t)+'</li>')+'</ul>':'<p>✓ All connection checks passed.</p>'}
 function issues(){
-return [...sites.flatMap(a=>review(s,a,V).filter(v=>!v.pass).map(v=>V.site(a)+' · '+v.text)),...globalCheck(s,V),
+return [...sites.flatMap(a=>review(s,a,V).filter(v=>!v.pass).map(v=>V.site(a)+' · '+v.text)),...globalCheck(s,V),...operationalIssues(s,V),...s.student.name.trim()?[]:['Add your name or assigned identifier.'],
 ...missions(V).filter(r=>!completed(s,V,r.t)).map(r=>'Predict again · '+r.name),...s.reflection.trim()?[]:['Explain what happened at the unattended PC.']]}
 function logCard(l){
 return `<article class="log"><b>#${l.n} · ${l.match?'Matched':'Try again'} · ${current(s,V,l)?'Current':'Earlier'} design</b><p>${e(l.label)}</p>
@@ -608,19 +735,20 @@ ${each(V.local(a),z=>`<div class="local-zone"><b>${e(V.label(z))} · ${z.kind.to
 ${each(batches(a,z),list=>`<div class="sheet-note"><b>${list.length} × ${e(V.ds[list[0]].name)}</b> · ${e(V.ds[list[0]].link)}<p>${e(list.map(i=>'#'+V.ds[i].i+'  '+V.ip(i)).join('   ·   '))}</p></div>`)}</div>`)}`)}
 function notes(){
 return outline()+rulesPanel('',false)+'<p>Forwarding through home · '+e(s.forward||'undecided')+' · '+e(s.reason)+'</p>'+each(biz.filter(V.ready),k=>matrix(k,false)+(biz.every(V.ready)?matrix(k,false,true):''))}
-function handoff(){return head('Ready to build in Canva','Network and prediction checks passed. Your teacher will review your explanations.')+
-`<div class="call"><p>${briefText}</p></div><div class="actions gap">${B('Save reference map (PNG)','png','download','primary') }${B('Print / PDF packet','print','print')}${B('Save project','save','disk')}</div>
-${mapView()}<details class="panel"><summary>Site details, individual IPs, rules and permissions</summary>${notes()}</details>${history()}<section class="panel"><h2>Incident</h2><p>${e(incident())}</p><p class="gap">${e(s.reflection)}</p></section>`}
-window.onbeforeprint=()=>{
+function handoff(){return head('Ready to build in Canva','Workday and incident checks passed. Save your project for your teacher, then build the visual map.')+
+`<section class="shift-banner"><span class="shift-phase">Submit the working design</span><h2>Save first. Then make it yours in Canva.</h2><p>Use Save project to download your JSON file. Submit that file for your teacher to review before starting the Canva map. Your teacher can open it with Review student file to recheck the design, tasks, and explanations.</p></section><div class="call"><p>${briefText}</p></div><div class="actions gap">${B('Save reference map (PNG)','png','download','primary') }${B('Print / PDF packet','print','print')}${B('Save project','save','disk')}</div>
+${workdaySummary()}${mapView()}<details class="panel"><summary>Site details, individual IPs, rules and permissions</summary>${notes()}</details>${history()}<section class="panel"><h2>Incident</h2><p>${e(incident())}</p><p class="gap">${e(s.reflection)}</p></section>`}
+function printPacket(){
 const d=$('#print');d.innerHTML='<h1>'+e(s.h.owner||'Network Studio')+' · '+(allowed(4)?'Canva packet':'Draft')+'</h1>';
 d.append(mapImage());const rest=document.createElement('section');
-rest.innerHTML=notes()+(allowed(4)?'<h2>Incident</h2><p>'+e(incident())+'</p><p>'+e(s.reflection)+'</p><h2>Canva checklist</h2><p>'+briefText+'</p>':'')+'<h2>Tests on this design</h2>'+each(s.logs.filter(v=>current(s,V,v)),logCard);
-d.append(rest)};
+rest.innerHTML='<h2>Student</h2><p>'+e(s.student.name||'Unnamed')+' · '+e(s.student.className)+'</p>'+notes()+workdaySummary()+'<h2>Incident</h2><p>'+e(biz.every(V.ready)?incident():'Choose both businesses to define the incident.')+'</p><p>'+e(s.reflection||'No response yet.')+'</p>'+(allowed(4)?'<h2>Canva checklist</h2><p>'+briefText+'</p>':'')+'<h2>Tests on this design</h2>'+each(s.logs.filter(v=>current(s,V,v)),logCard);
+d.append(rest)}
+window.onbeforeprint=()=>{if(dialog.open&&dialog.dataset.review==='true'&&teacherProject)withReviewProject(teacherProject,printPacket);else printPacket()};
 function guide(){
 modal('Project guide',`<div class="stack"><h3>Build one site at a time</h3><p>Begin at home. Then roll once per business. The roll decides how many people and devices work the busiest shift. You choose a job and equipment. Their labels and duties are included. Edit them to fit your character.</p>
 <h3>Plan a group, then place its devices</h3><p>Each VLAN gets a subnet with its own address prefix. Pick a first and last device number. Drag or select a stack and move all or part. Enter a starting number and check the individual IPs before confirming.</p>
 <h3>Test the job and the boundary</h3><p>Devices in one group connect directly. Between groups an ACL is a list of allowed or blocked connections. A DMZ keeps public services separate. A login controls what an employee can do inside a file folder.</p>
-<h3>Check each site</h3><p>Read the requirements in Inventory. Pass the site check to unlock the next. Edits may require a recheck. Later sites keep their designs. Before Canva, pass eight predictions and write an incident explanation. Only tests that still match your paths and decisions count after an edit. The latest 120 tests stay in your history.</p>
+<h3>Check each site</h3><p>Read the requirements in Inventory. Pass the site check to unlock the next. Edits may require a recheck. Later sites keep their designs. After connecting all three sites, run the six workday tasks for each business. Explain each business’s results, complete five incident predictions, and write an incident explanation before Canva. Only tests that still match your paths and decisions count after an edit. The latest 120 tests stay in your history.</p>
 <h3>Limits of the simulation</h3><p>Only connection paths and file folder permissions are tested. The checker cannot grade your reasoning or simulate malware. No real connections run. Use fictional names. Keep a backup before leaving this device.</p></div>`)}
 function hint(id,n=1){
 const d=V.ds[id],privacy=['staff','mobile','lead','pay','file'].includes(d.t);
@@ -629,7 +757,7 @@ d.t==='web'?'Who needs to reach this page from outside? What else shares its net
 privacy?'Would reading be enough, or must someone change a record? What if another employee signed in on this PC?':'If someone took control of this device, what could they reach directly in the same group?'];
 modal('Think it through · '+d.name,each(qs.slice(0,n),q=>'<p class="call gap">'+e(q)+'</p>')+'<div class="gap">'+(n<3?button('Next question','moreHint',id+'|'+(n+1)):B('Return to design','close'))+'</div>')}
 function files(){
-modal('Project backup',`<div class="stack"><p>Save a file before closing or switching devices. Only one person should edit a copy at a time. Both guided editions use version 4 project files. Earlier versions use a different format.</p>
+modal('Project backup',`<div class="stack"><p>Save a file before closing or switching devices. Only one person should edit a copy at a time. Version 5 saves include your network, workday results, explanations, and student identifier. Submit this JSON file so your teacher can recheck it. Version 4 guided files also open; their networks are preserved and the new tasks start unrun.</p>
 <div class="actions">${B('Save project','save','download','primary') }${B('Open project','import','upload')}<input hidden type="file" accept=".json" id="upload"></div>
 <details><summary>Use a text backup instead</summary><textarea rows="4" id="backup" aria-label="Backup text">${e(JSON.stringify(s))}</textarea><div class="actions">${B('Select text','copy') }${B('Restore text','paste')}</div></details>
 <div class="actions">${B('Start blank','blank','reset')}${demo?B('Reset Stark preview','demo','reset'):''}</div></div>`)}
@@ -672,13 +800,20 @@ case 'rule':ruleForm(id);break;
 case 'deleteRule':s.rules.splice(+id,1);close();change();show();break;
 case 'pass':pass();break;
 case 'linkcheck':modal('Check home links',errorsList(globalCheck(s,V)));break;
-case 'approve':{const errs=issues();if(errs.length)modal('Before Canva',errorsList(errs));else{s.passed[3]=true;jump(4)}break}
+case 'approve':{const errs=issues();if(errs.length)modal('Before Canva',errorsList(errs));else{s.passed=[true,true,true,true];jump(4)}break}
 case 'localTest':trial={src:'',dst:'',who:'none',f:'pay',mfa:false};testForm();break;
 case 'mission':trial={...missions(V)[+id].t,mission:+id};testForm();break;
 case 'retry':testForm();break;
 case 'custom':delete trial.mission;testForm();break;
 case 'files':files();break;
-case 'save':download('Network-Project-v4.json',JSON.stringify(s,null,2),'application/json');break;
+case 'teacher-review':teacherOpen();break;
+case 'teacher-restore':teacherLoad(val('teacher-backup'));break;
+case 'teacher-run':teacherReport();break;
+case 'shift-site':daySite=id;show();break;
+case 'shift-run':shiftDetails(id,true);break;
+case 'shift-details':shiftDetails(id);break;
+case 'shift-edit':close();if(id==='links')jump(3,0);else{const [site,t]=id.split('|');jump(sites.indexOf(site),+t)}break;
+case 'save':reassess(s);download('Network-Project-'+(s.student.name.trim().replace(/[^a-z0-9_-]+/gi,'-').slice(0,60)||'draft')+'-v5.json',JSON.stringify(s,null,2),'application/json');break;
 case 'copy':$('#backup').select();break;
 case 'import':$('#upload').click();break;
 case 'paste':restore(val('backup'));break;
@@ -698,8 +833,10 @@ document.addEventListener('drop',ev=>{const z=ev.target.closest('[data-drop]');i
 ev.preventDefault();selected=drag;endDrag();show();moveForm(z.dataset.drop)});
 document.addEventListener('input',ev=>{
 const f=ev.target,p=f.dataset.bind;
+if(f.dataset.dayNote){s.day.notes[f.dataset.dayNote]=f.value;change(3,false)}
 if(p){
-if(p.includes('.')){const [site,key]=p.split('.');s[site][key]=f.value;change(num,false);
+if(p.startsWith('student.')){s.student[p.split('.')[1]]=f.value;change(3,false)}
+else if(p.includes('.')){const [site,key]=p.split('.');s[site][key]=f.value;change(num,false);
 if($('#data'))$('#data').innerHTML=inventory();if($('#story'))$('#story').textContent=story(k)}
 else{s[p]=f.value;change(3,false)}}
 if(f.closest('#zoneform'))rangePreview();
@@ -723,6 +860,9 @@ if(['src','dst','who','folder','mfa'].includes(id)){
 trial[id==='folder'?'f':id]=id==='mfa'?el.checked:v;
 if(id==='src'){trial.who=V.ds[v]?.actor||'none';trial.mfa=false}
 testForm();$('#'+id)?.focus()}
+if(id==='teacher-upload'&&el.files[0]){
+if(el.files[0].size>3200000)return toast('This project file is too large to review.');
+try{teacherLoad(await el.files[0].text())}catch{toast('Could not read this project file.')}}
 if(id==='upload'&&el.files[0]){
 try{restore(await el.files[0].text())}catch{toast('Cannot read file. Try a text backup.')}el.value=''}
 });
@@ -759,12 +899,17 @@ function verify(p){
 function ok(v){if(!v)throw Error()}
 const str=(a,n=200)=>typeof a==='string'&&a.length<=n;
 const index=(a,n)=>a===''||typeof a==='string'&&String(+a)===a&&Number.isInteger(+a)&&+a>=0&&+a<n;
-ok(p.v===4&&['owner','smart','job'].every(i=>str(p.h[i]))&&['','on','off'].includes(p.forward)&&str(p.reason,1600)&&str(p.reflection,1600));
+ok([4,5].includes(p.v)&&['owner','smart','job'].every(i=>str(p.h[i]))&&['','on','off'].includes(p.forward)&&str(p.reason,1600)&&str(p.reflection,1600));
 ok(Number.isSafeInteger(p.rev)&&Number.isSafeInteger(p.serial)&&Array.isArray(p.passed)&&p.passed.length===4&&p.passed.every(x=>typeof x==='boolean'));
 for(const a of sites)ok(Number.isInteger(p[a].roll)&&p[a].roll>=0&&p[a].roll<=6);
 for(const a of biz){const b=p[a];ok(['name','role','lead','job','app','public'].every(x=>str(b[x]))&&index(b.profile,menu.length)&&index(b.activity,2)&&index(b.kit,kits.length))}
 ok(Array.isArray(p.zones)&&p.zones.length<=30&&new Set(p.zones.map(z=>z.id)).size===p.zones.length);
 for(const z of p.zones)ok(sites.includes(z.k)&&zoneValid(z)&&str(z.id)&&/^z\d+$/.test(z.id)&&str(z.name,36)&&str(z.why,420)&&['internal','dmz'].includes(z.kind));
+if(p.v===4){p.v=5;p.student={name:'',className:''};p.day={runs:{},notes:{a:'',b:''}};p.passed[3]=false}
+ok(p.student&&str(p.student.name,100)&&str(p.student.className,80));
+ok(p.day&&p.day.runs&&typeof p.day.runs==='object'&&!Array.isArray(p.day.runs)&&p.day.notes&&biz.every(a=>str(p.day.notes[a],1600)));
+const taskIDs=biz.flatMap(a=>['public','team','equipment','records','payroll','remote'].map(id=>a+'-'+id));
+for(const [id,r] of Object.entries(p.day.runs))ok(taskIDs.includes(id)&&r&&str(r.signature,120)&&str(r.at,40)&&Number.isFinite(Date.parse(r.at)));
 const t=view(p);
 for(const prop of ['rights','positions'])ok(p[prop]&&typeof p[prop]==='object'&&!Array.isArray(p[prop]));
 for(const [id,v] of Object.entries(p.positions))ok(Object.hasOwn(t.ds,id)&&str(v.z)&&Object.hasOwn(t.zs,v.z)&&t.ds[id].k===t.zs[v.z].k&&validHost(t.zs[v.z],v.host));
@@ -773,23 +918,124 @@ ok(Array.isArray(p.rules)&&p.rules.length<=500);
 for(const r of p.rules)ok(str(r.src)&&str(r.dst)&&(r.src==='net'||Object.hasOwn(t.zs,r.src))&&(Object.hasOwn(t.zs,r.dst)||Object.hasOwn(t.ds,r.dst))&&str(r.why,380)&&r.why.trim()&&['allow','block'].includes(r.action));
 ok(Array.isArray(p.logs)&&p.logs.length<=120);
 for(const l of p.logs){
-ok(Number.isInteger(l.rev)&&Number.isInteger(l.n)&&['label','detail','pred','claim'].every(x=>str(l[x],3200))&&str(l.out.path,4800)&&str(l.out.why,2600)&&['',...Object.keys(accessLabel)].includes(l.out.access)&&['src','dst','who','f'].every(x=>str(l.t[x])));
+ok(typeof l.out.yes==='boolean'&&typeof l.t.mfa==='boolean'&&typeof l.match==='boolean'&&Number.isInteger(l.rev)&&Number.isInteger(l.n)&&['label','detail','pred','claim'].every(x=>str(l[x],3200))&&str(l.out.path,4800)&&str(l.out.why,2600)&&['',...Object.keys(accessLabel)].includes(l.out.access)&&['src','dst','who','f'].every(x=>str(l.t[x])));
 ok(['none','owner','astaff','alead','apay','bstaff','blead','bpay'].includes(l.t.who)&&['records','pay'].includes(l.t.f)&&[l.t.src,l.t.dst].every(i=>i==='net'||/^[hab][a-z]+_\d+$/.test(i)));
 if(current(p,t,l)&&l.match){
 ok((l.t.src==='net'||Object.hasOwn(t.ds,l.t.src))&&Object.hasOwn(t.ds,l.t.dst));
 const expected=t.trace(l.t);
 l.match=l.claim.trim()&&expected.yes===l.out.yes&&expected.access===l.out.access&&l.pred===(expected.yes?'Connect':'Stop')+(expected.access?' · '+accessLabel[expected.access]:'')?true:false
 }}
-sites.forEach((a,i)=>{if(p.passed[i]&&review(p,a,t).some(x=>!x.pass))p.passed[i]=false});
-if(p.passed[3]&&(!p.passed.slice(0,3).every(Boolean)||!p.reflection.trim()||globalCheck(p,t).length||missions(t).some(r=>!completed(p,t,r.t))))p.passed[3]=false;
-return p}
+return reassess(p)}
 function restore(raw){
 try{const p=verify(parse(raw));if(confirm('Replace your current browser draft? Save it first if you want to keep it.')){
 fresh(p);jump(p.passed.includes(false)?p.passed.indexOf(false):4)}}
-catch{toast('Cannot open this backup. Use a version 4 guided project.')}}
+catch{toast('Cannot open this backup. Use a version 4 or 5 guided project.')}}
+// Insert inside the existing Network Studio closure, before its startup calls.
+// This panel reads a separately parsed project and never replaces the active draft.
+let teacherProject=null;
+
+function teacherOpen(){
+modal('Teacher review',`<div class="stack">
+<p>Open a student’s saved Network Studio project to inspect its current configuration, workday evidence, and explanations. Your current browser draft stays unchanged.</p>
+<label class="field">Student project file<input type="file" id="teacher-upload" accept=".json,application/json"><small>Choose the JSON project the student submitted.</small></label>
+<details><summary>Paste a project backup instead</summary><label class="field gap">Project backup text<textarea id="teacher-backup" rows="6" spellcheck="false"></textarea></label><div class="actions gap">${B('Review pasted project','teacher-restore','report','primary')}</div></details>
+${teacherProject?`<div class="actions">${B('Return to loaded student review','teacher-run','brief')}</div>`:''}
+</div>`,true)
+}
+
+function teacherLoad(raw){
+try{
+const candidate=verify(parse(raw));
+teacherProject=candidate;
+teacherReport();
+}catch{
+toast('Could not review this project. Choose a saved Network Studio JSON file or paste its complete backup text.');
+}
+}
+
+function withReviewProject(p,fn){
+const draft=s,draftView=V;
+try{s=p;V=view(p);return fn()}
+finally{s=draft;V=draftView}
+}
+
+function teacherCheckHTML(check){
+const out=check.out||{},connection=typeof out.yes==='boolean'?(out.yes?'Connected':'Blocked'):'',folder=out.access?accessLabel[out.access]||rights[out.access]||'Unspecified':'';
+return `<li class="gap"><strong class="${check.pass?'good':'bad'}">${check.pass?'Pass':'Needs repair'} · ${e(check.label)}</strong>
+<p class="small"><strong>Expected:</strong> ${e(check.expect||'Meet this requirement')}</p>
+${connection||folder?`<p class="small"><strong>Observed:</strong> ${e([connection,folder?'Folder: '+folder:''].filter(Boolean).join(' · '))}</p>`:''}
+<p class="small">${e(check.reason||'')}</p>${check.path?`<p class="route">${e(check.path)}</p>`:''}</li>`
+}
+
+function teacherReport(){
+if(!teacherProject)return teacherOpen();
+const p=teacherProject,t=view(p),student=p.student||{},name=(student.name||'').trim();
+const siteResults=sites.map(site=>({site,checks:review(p,site,t)}));
+const allInventoriesReady=sites.every(site=>t.ready(site));
+const linkIssues=allInventoriesReady?globalCheck(p,t):['Finish the home and both business inventories before all remote links can be checked.'];
+const tasks=biz.flatMap(site=>shiftTasks(p,site,t));
+const evidence=tasks.map(task=>({task,result:taskEvidence(p,t,task)}));
+const readyCount=evidence.filter(item=>item.result.inspection.pass).length;
+const recordedCount=evidence.filter(item=>item.result.pass).length;
+const incidentTasks=allInventoriesReady?missions(t):[];
+const incidentResults=incidentTasks.map(task=>{
+const matching=p.logs.filter(log=>signature(log.t)===signature(task.t));
+const receipt=matching.find(log=>current(p,t,log)&&log.match)||matching[0];
+const matched=completed(p,t,task.t),out=t.trace(task.t);
+return {task,receipt,matched,out,status:matched?'Current matched prediction':!receipt?'Not run':current(p,t,receipt)?'Prediction needs another attempt':'Rerun after design changes'}
+});
+const incidentCount=incidentResults.filter(item=>item.matched).length;
+const notesReady=biz.every(site=>(p.day?.notes?.[site]||'').trim().length>=20);
+const configReady=siteResults.every(item=>item.checks.every(check=>check.pass))&&!linkIssues.length&&tasks.length===12&&readyCount===12;
+const ready=configReady&&recordedCount===12&&notesReady&&incidentResults.length===5&&incidentCount===5&&!!p.reflection.trim()&&!!name;
+const gaps=[];
+if(!name)gaps.push('Add the student’s name or class identifier.');
+if(!configReady)gaps.push('Resolve the current configuration checks shown below.');
+if(recordedCount!==12)gaps.push('Run all 12 workday tasks on the current design and resolve any failures.');
+if(!notesReady)gaps.push('Write a short workday explanation for each business (at least 20 characters).');
+if(incidentCount!==5)gaps.push('Complete all five incident predictions on the current design.');
+if(!p.reflection.trim())gaps.push('Add the unattended-PC explanation, citing two test numbers.');
+const statusText={passed:'Current passing evidence','not-run':'Not run',stale:'Rerun after design changes','needs-fix':'Current run needs repair'};
+const configurationHTML=withReviewProject(p,()=>mapView()+notes());
+const incidentText=allInventoriesReady?withReviewProject(p,()=>incident()):'The unattended-PC scenario will use the selected jobs at both businesses once their inventories are ready.';
+const contents=`<div class="stack">
+<div class="call"><strong>${ready?'Checks complete · ready for Canva review':'Needs revision before Canva'}</strong><p>This is a read-only review of the submitted file. Recheck compares its configuration and saved task evidence again; your current browser draft stays unchanged.</p></div>
+<div class="two"><div><h3>Student</h3><p>${e(name||'Not provided')}</p><p class="small">Class: ${e(student.className||'Not provided')}</p><p class="small">Character: ${e(p.h.owner||'Not named')}</p></div><div><h3>Current evidence</h3><p><strong>${readyCount} / 12</strong> workday configurations pass</p><p><strong>${recordedCount} / 12</strong> workday tasks have current passing evidence</p><p><strong>${incidentCount} / 5</strong> incident predictions match this design</p></div></div>
+<div class="actions">${B('Recheck saved configuration','teacher-run','check','primary')}${B('Open another student project','teacher-review','file')}</div>
+${gaps.length?`<section class="panel"><h3>Before the Canva handoff</h3><ul>${gaps.map(message=>'<li>'+e(message)+'</li>').join('')}</ul></section>`:''}
+<section class="panel"><h3>Site and connection requirements</h3>${siteResults.map(item=>{
+const failures=item.checks.filter(check=>!check.pass);
+return `<div class="gap"><h3>${e(t.site(item.site))} · ${failures.length?'Needs attention':'Passing'}</h3>${failures.length?`<ul>${failures.map(check=>'<li>'+e(check.text)+'</li>').join('')}</ul>`:'<p class="small">All current site requirements pass.</p>'}<details class="gap"><summary>All ${item.checks.length} site requirements</summary><ul>${item.checks.map(check=>`<li><strong class="${check.pass?'good':'bad'}">${check.pass?'Pass':'Needs repair'}</strong> · ${e(check.text)}</li>`).join('')}</ul></details></div>`
+}).join('')}<div class="gap"><h3>Links between the sites</h3>${linkIssues.length?`<ul>${linkIssues.map(message=>'<li>'+e(message)+'</li>').join('')}</ul>`:'<p class="small">The owner’s access and the boundaries between businesses pass.</p>'}</div></section>
+${biz.map(site=>{
+const siteEvidence=evidence.filter(item=>item.task.site===site),daynote=p.day?.notes?.[site]||'';
+return `<section class="panel"><h2>${e(t.site(site))} · workday review</h2>${siteEvidence.length?siteEvidence.map(({task,result})=>{
+const failures=result.inspection.checks.filter(check=>!check.pass),passed=result.inspection.checks.filter(check=>check.pass);
+return `<article class="gap"><h3>${e(task.title)}</h3><p>${e(task.description)}</p><p class="small"><strong>Current configuration:</strong> ${result.inspection.pass?'Passing':'Needs repair'} · <strong>Student evidence:</strong> ${e(statusText[result.status]||'Not run')}</p><p class="small">${result.inspection.count} checks cover the devices and permissions for this job.</p>${failures.length?`<ul>${failures.map(teacherCheckHTML).join('')}</ul>`:''}${passed.length?`<details class="gap"><summary>${passed.length} passing checks</summary><ul>${passed.map(teacherCheckHTML).join('')}</ul></details>`:''}</article>`
+}).join(''):'<p class="gap">Choose this business’s activity and equipment to define its six workday tasks.</p>'}<div class="call gap"><h3>Student’s workday explanation</h3><p style="white-space:pre-wrap">${e(daynote||'No explanation provided.')}</p>${daynote.trim().length<20?'<p class="bad small">A short explanation is still needed (at least 20 characters).</p>':''}</div></section>`
+}).join('')}
+<section class="panel"><h2>The unattended PC</h2><p class="gap">${e(incidentText)}</p>${incidentResults.length?incidentResults.map(({task,receipt,matched,out,status},i)=>`<article class="gap"><h3>${i+1}. ${e(task.name)}</h3><p class="${matched?'good':'bad'}">${e(status)}</p><p class="small"><strong>Current connection:</strong> ${e(out.error?'Cannot test':out.yes?'Connected':'Blocked')}${out.access?' · <strong>Folder:</strong> '+e(accessLabel[out.access]||out.access):''}</p><p class="small">${e(out.error||out.why)}</p>${receipt?`<details><summary>Saved student prediction · test #${e(receipt.n)}</summary><p class="small">${e(receipt.pred)}</p><p style="white-space:pre-wrap">${e(receipt.claim)}</p>${receipt.out.path?`<p class="route">${e(receipt.out.path)}</p>`:''}</details>`:''}</article>`).join(''):'<p class="gap">The five incident predictions are not ready to run until all three inventories are defined.</p>'}<div class="call gap"><h3>Student’s incident explanation</h3><p style="white-space:pre-wrap">${e(p.reflection||'No explanation provided.')}</p></div></section>
+<section class="panel"><h2>Submitted network design</h2><p>Inspect the map, individual device addresses, connection rules, and folder permissions.</p><details class="gap"><summary>Open the map and complete configuration</summary>${configurationHTML}</details></section>
+<p class="hint">The checks show network paths, folder rights, and current task evidence. Review the student’s explanations and design choices before the Canva handoff; a passing check does not grade the reasoning.</p>
+</div>`;
+modal('Teacher review · '+(name||'Unnamed student'),contents,true);dialog.dataset.review='true'
+}
+
+// Root integration hooks:
+// Click switch:
+// case 'teacher-review': teacherOpen(); break;
+// case 'teacher-restore': teacherLoad(val('teacher-backup')); break;
+// case 'teacher-run': teacherReport(); break;
+// File input change branch (inside an async handler):
+// if(e.target.id==='teacher-upload'){
+//   const file=e.target.files[0]; if(!file)return;
+//   if(file.size>3200000){toast('This project file is too large to review.');return}
+//   try{teacherLoad(await file.text())}catch{toast('Could not read this project file.');}
+// }
+
 let saved;try{saved=localStorage.getItem(key)}catch{}
 if(saved){
-try{const a=parse(saved);s=verify(a.s);num=Number.isInteger(a.num)&&a.num>=0&&a.num<5&&allowed(a.num)?a.num:0;tab=Number.isInteger(a.tab)&&a.tab>=0&&a.tab<=[3,4,4,2,0][num]?a.tab:0;show()}
+try{const a=parse(saved);s=verify(a.s);num=Number.isInteger(a.num)&&a.num>=0&&a.num<5&&allowed(a.num)?a.num:0;tab=Number.isInteger(a.tab)&&a.tab>=0&&a.tab<=[3,4,4,3,0][num]?a.tab:0;show()}
 catch{try{localStorage.setItem(key+'-recovery',saved)}catch{}fresh(demo?demo():empty(),!!demo);toast('Previous draft could not open. Restore a backup if needed.')}}
 else fresh(demo?demo():empty(),!!demo);
 
