@@ -369,3 +369,75 @@ test('the save parser removes prototype-related keys and preserves ordinary stud
   assert.equal(parsed.safe.value, 1);
   assert.equal({}.polluted, undefined);
 });
+
+test('repair navigation reopens ready inventories without bypassing the final handoff gate', () => {
+  const app = loadStudio(), blank = app.empty();
+  app.runtime.use(blank);
+  assert.equal(app.allowed(0), true);
+  assert.equal(app.allowed(1), false);
+  blank.passed[0] = true;
+  assert.equal(app.allowed(1), true);
+  assert.equal(app.allowed(2), false);
+  const ready = fixture(app);
+  ready.passed = [false, false, false, false];
+  app.runtime.use(ready, 3, 1);
+  for (const stage of [0, 1, 2, 3]) assert.equal(app.allowed(stage), true, 'repair stage ' + stage);
+  assert.equal(app.allowed(4), false);
+  app.runtime.dispatch('approve');
+  assert.equal(app.allowed(4), false, 'inventories alone cannot unlock Canva');
+  assert.ok(app.runtime.html('#dialog').includes('Before Canva'));
+  const finished = completedProject(app);
+  finished.passed = [false, false, false, false];
+  app.runtime.use(finished, 3, 3);
+  assert.deepEqual(Array.from(app.issues()), []);
+  app.runtime.dispatch('approve');
+  assert.deepEqual(Array.from(finished.passed), [true, true, true, true]);
+  assert.equal(app.runtime.snapshot().num, 4);
+  assert.equal(app.allowed(4), true);
+});
+
+test('teacher preview context restores the active draft and view even if rendering fails', () => {
+  const app = loadStudio(), active = fixture(app), submission = completedProject(app);
+  active.h.owner = 'ACTIVE-DRAFT-CHARACTER';
+  submission.h.owner = 'REVIEWED-CHARACTER';
+  app.runtime.use(active, 2, 3);
+  const before = app.runtime.snapshot(), saved = JSON.stringify(active);
+  assert.throws(() => app.withReviewProject(submission, () => {
+    assert.equal(app.runtime.snapshot().project, submission);
+    assert.equal(app.runtime.snapshot().view.site('a'), submission.a.name);
+    throw Error('Intentional rendering failure');
+  }), /Intentional rendering failure/);
+  const after = app.runtime.snapshot();
+  assert.equal(after.project, before.project);
+  assert.equal(after.view, before.view);
+  assert.equal(after.num, before.num);
+  assert.equal(after.tab, before.tab);
+  assert.equal(JSON.stringify(active), saved);
+  assert.equal(app.runtime.storageWriteCount(), 0);
+});
+
+test('teacher printing uses the reviewed submission and leaves the active browser draft untouched', () => {
+  const app = loadStudio(), active = fixture(app), submitted = completedProject(app);
+  active.h.owner = 'ACTIVE-DRAFT-CHARACTER';
+  active.student.name = 'ACTIVE-DRAFT-STUDENT';
+  submitted.h.owner = 'REVIEWED-CHARACTER';
+  submitted.student.name = 'REVIEWED-STUDENT';
+  app.runtime.use(active, 1, 2);
+  const before = app.runtime.snapshot(), saved = JSON.stringify(active);
+  app.teacherLoad(JSON.stringify(submitted));
+  assert.ok(app.runtime.html('#dialog').includes('REVIEWED-STUDENT'));
+  app.runtime.beforePrint();
+  const printed = app.runtime.html('#print');
+  assert.ok(printed.includes('REVIEWED-STUDENT'));
+  assert.ok(printed.includes('REVIEWED-CHARACTER'));
+  assert.equal(printed.includes('ACTIVE-DRAFT-STUDENT'), false);
+  assert.equal(app.runtime.snapshot().project, before.project);
+  assert.equal(app.runtime.snapshot().view, before.view);
+  assert.equal(app.runtime.snapshot().num, before.num);
+  assert.equal(app.runtime.snapshot().tab, before.tab);
+  assert.equal(JSON.stringify(active), saved);
+  assert.equal(app.runtime.storageWriteCount(), 0);
+  app.runtime.closeReview();
+  app.runtime.beforePrint();
+  assert.ok(app.runtime.html('#print').includes('ACTIVE-DRAFT-STUDENT'), 'closing review returns Print to the active draft');
+});

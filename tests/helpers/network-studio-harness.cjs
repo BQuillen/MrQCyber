@@ -9,6 +9,7 @@ const vm = require('node:vm');
 const DEFAULT_SOURCE = path.resolve(__dirname, '../../learn/network-studio/index.html');
 const CORE_EXPORTS = ['empty', 'view', 'review', 'missions', 'globalCheck', 'current', 'completed', 'verify', 'parse', 'signature', 'zoneValid', 'validHost', 'menu', 'kits', 'DRAWS', 'sites', 'biz', 'folders', 'accessLabel'];
 const OPERATION_EXPORTS = ['shiftTasks', 'inspectTask', 'taskEvidence', 'operationSignature', 'operationalIssues', 'reassess'];
+const UI_EXPORTS = ['allowed', 'issues', 'withReviewProject', 'teacherLoad', 'teacherReport', 'printPacket'];
 
 function loadStudio(sourcePath = DEFAULT_SOURCE) {
   const html = fs.readFileSync(sourcePath, 'utf8');
@@ -19,32 +20,65 @@ function loadStudio(sourcePath = DEFAULT_SOURCE) {
   if (initialization < 0) throw Error('Network Studio startup boundary moved; update the harness rather than executing the UI.');
   const elements = new Map();
   const listeners = [];
+  const writes = [];
+  function element(tag = '') {
+    let html = '';
+    const node = {
+      tag, textContent: '', value: '', open: false, dataset: {}, children: [],
+      addEventListener() {}, showModal() { this.open = true; }, close() { this.open = false; },
+      scrollIntoView() {}, append(...children) { this.children.push(...children); },
+      get innerHTML() { return html; }, set innerHTML(value) { html = value; this.children = []; },
+    };
+    if (tag === 'canvas') {
+      const drawing = { measureText: text => ({ width: String(text).length * 8 }), fillText() {} };
+      node.getContext = () => new Proxy(drawing, { get: (target, key) => key in target ? target[key] : () => {} });
+      node.toDataURL = () => 'data:image/png;base64,test-canvas';
+    }
+    return node;
+  }
   const document = {
     querySelector(selector) {
-      if (!elements.has(selector)) elements.set(selector, {
-        innerHTML: '', textContent: '', value: '', open: false, dataset: {},
-        addEventListener() {}, showModal() { this.open = true; }, close() { this.open = false; },
-        scrollIntoView() {},
-      });
+      if (!elements.has(selector)) elements.set(selector, element());
       return elements.get(selector);
     },
+    createElement: element,
     querySelectorAll() { return []; },
     addEventListener(type, callback) { listeners.push({ type, callback }); },
   };
   const context = vm.createContext({
-    document, window: {}, console, Blob,
-    localStorage: { getItem() { throw Error('UI startup must not run in model tests.'); }, setItem() {} },
+    document, window: { scrollTo() {} }, console, Blob,
+    localStorage: { getItem() { throw Error('UI startup must not run in model tests.'); }, setItem(key, value) { writes.push({ key, value }); } },
     setTimeout() { return 0; }, clearTimeout() {}, confirm() { return false; },
     innerWidth: 1440,
   });
-  const exports = [...CORE_EXPORTS, ...OPERATION_EXPORTS]
+  const exports = [...CORE_EXPORTS, ...OPERATION_EXPORTS, ...UI_EXPORTS]
     .map(name => `${name}: typeof ${name} === 'undefined' ? undefined : ${name}`).join(',');
-  new vm.Script(script.slice(0, initialization) + `\n globalThis.__studioModel = {${exports}};\n})();`, { filename: sourcePath })
+  const runtime = `globalThis.__studioRuntime = {
+    use(project,stage=0,section=0){s=project;V=view(s);num=stage;tab=section;k=sites[num]},
+    snapshot(){return {project:s,view:V,num,tab,k,teacherProject}},
+    beforePrint(){window.onbeforeprint()},
+    closeReview(){dialog.close()}
+  };`;
+  new vm.Script(script.slice(0, initialization) + `\n globalThis.__studioModel = {${exports}};\n${runtime}\n})();`, { filename: sourcePath })
     .runInContext(context, { timeout: 5000 });
   for (const name of CORE_EXPORTS) {
     if (context.__studioModel[name] === undefined) throw Error(`Model API ${name} is missing.`);
   }
-  return context.__studioModel;
+  const api = context.__studioModel;
+  api.runtime = {
+    ...context.__studioRuntime,
+    dispatch(act, id = '') {
+      const button = { dataset: { act, id } };
+      const event = { target: { closest: selector => selector === '[data-act]' ? button : null }, preventDefault() {} };
+      listeners.filter(listener => listener.type === 'click').forEach(listener => listener.callback(event));
+    },
+    html(selector) {
+      const serialize = node => node.innerHTML + node.textContent + node.children.map(serialize).join('');
+      return serialize(document.querySelector(selector));
+    },
+    storageWriteCount: () => writes.length,
+  };
+  return api;
 }
 
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
